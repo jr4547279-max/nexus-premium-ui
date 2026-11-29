@@ -16,7 +16,7 @@ Last checked: 2026-11-29. This register excludes secret values. Cloudflare ident
 | API Worker | `nexus-api-dev` | Not yet created |
 | D1 database | `nexus-app-dev` | Created in EU jurisdiction (`EEUR` primary); no historical/user data migrated |
 | D1 database ID | `6883e6dd-b4ed-46cd-bbf2-e4f1612cb235` | API-verified |
-| D1 schema | Six migrations, 29 tables including `d1_migrations` | Verified by read-only SQL inspection after migration; no application data inserted |
+| D1 schema | Six migrations, 27 application tables | Verified by read-only SQL inspection; SQLite lists 30 tables including Cloudflare/internal metadata; no application data inserted |
 | Durable Objects | `CircleRoom` SQLite class | Not yet provisioned; created by API Worker deployment migration |
 | GitHub source | `jr4547279-max/nexus-premium-ui`, `feature/nexus-foundation` | Branch is the manual staging target; deployment workflow is workflow-dispatch only |
 | Intended commit | Updated staging-account config and register | Must record exact SHA after the changes are committed/pushed |
