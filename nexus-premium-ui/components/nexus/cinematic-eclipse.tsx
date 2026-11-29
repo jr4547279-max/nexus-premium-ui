@@ -92,6 +92,7 @@ function makeShader(gl: WebGLRenderingContext, kind: number, source: string) {
   gl.shaderSource(item, source)
   gl.compileShader(item)
   if (!gl.getShaderParameter(item, gl.COMPILE_STATUS)) {
+    console.error('Eclipse shader compilation failed:', gl.getShaderInfoLog(item))
     gl.deleteShader(item)
     return null
   }
@@ -102,22 +103,24 @@ export function CinematicEclipse({ className = '' }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const drag = useRef({ active: false, x: 0, y: 0, rotation: 0.16, tilt: -0.04 })
   const [fallback, setFallback] = useState(false)
+  const [fallbackReason, setFallbackReason] = useState('initializing')
 
   useEffect(() => {
     const canvas = canvasRef.current
     const gl = canvas?.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power', premultipliedAlpha: false })
-    if (!canvas || !gl) { setFallback(true); return }
+    if (!canvas) { setFallbackReason('canvas-unavailable'); setFallback(true); return }
+    if (!gl) { setFallbackReason('webgl-unavailable'); setFallback(true); console.warn('Eclipse renderer: WebGL is unavailable; using the still scene.'); return }
     const vs = makeShader(gl, gl.VERTEX_SHADER, vertexSource)
     const fs = makeShader(gl, gl.FRAGMENT_SHADER, fragmentSource)
     const program = gl.createProgram()
-    if (!vs || !fs || !program) { setFallback(true); return }
+    if (!vs || !fs || !program) { setFallbackReason('shader-compile-failed'); setFallback(true); return }
     gl.attachShader(program, vs)
     gl.attachShader(program, fs)
     gl.linkProgram(program)
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { setFallback(true); return }
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.error('Eclipse shader link failed:', gl.getProgramInfoLog(program)); setFallbackReason('shader-link-failed'); setFallback(true); return }
 
     const buffer = gl.createBuffer()
-    if (!buffer) { setFallback(true); return }
+    if (!buffer) { setFallbackReason('buffer-unavailable'); setFallback(true); return }
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW)
     gl.useProgram(program)
@@ -196,7 +199,7 @@ export function CinematicEclipse({ className = '' }: Props) {
   const pointerUp = () => { drag.current.active = false }
 
   return (
-    <div className={`eclipse-scene ${className}`} role="img" aria-label="A dark, rotating sphere edged by an ember solar corona">
+    <div className={`eclipse-scene ${className}`} data-renderer={fallback ? fallbackReason : 'webgl'} role="img" aria-label="A dark, rotating sphere edged by an ember solar corona">
       <div className="eclipse-scene-star eclipse-scene-star-one" />
       <div className="eclipse-scene-star eclipse-scene-star-two" />
       <div className="eclipse-scene-star eclipse-scene-star-three" />
