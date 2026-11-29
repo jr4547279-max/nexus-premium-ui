@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/",
-  "name": "nexus-api-dev",
+  "name": "nexus-api-eclipse",
   "account_id": "df3a08e3d935460d16bd334cc3548b26",
   "main": "src/index.ts",
   "workers_dev": false,
@@ -9,8 +9,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "nexus-app-dev",
-      "database_id": "6883e6dd-b4ed-46cd-bbf2-e4f1612cb235",
+      "database_name": "nexus-eclipse-dev",
+      "database_id": "c9b8ffce-5ffb-45ac-aec2-15892586f8ef",
       "migrations_dir": "migrations"
     }
   ],
@@ -24,11 +24,12 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CircleRoom"] }],
   "vars": {
-    "APP_ORIGIN": "https://nexus-web-dev.jr4547279.workers.dev",
-    "PUBLIC_APP_URL": "https://nexus-web-dev.jr4547279.workers.dev",
+    "APP_ORIGIN": "https://nexus-web-eclipse.jr4547279.workers.dev",
+    "PUBLIC_APP_URL": "https://nexus-web-eclipse.jr4547279.workers.dev",
     "AUTH_MODE": "production",
     "ALLOW_DEV_AUTH": "false",
     "ALLOW_UPLOADS": "false",
+    "ENABLE_LIVE_LOCATION": "false",
     "EMAIL_API_URL": "https://api.resend.com/emails"
   }
 }

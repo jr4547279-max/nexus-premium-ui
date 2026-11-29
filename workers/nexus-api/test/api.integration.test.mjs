@@ -62,12 +62,22 @@ function testEnvironment() {
       AUTH_MODE: 'development',
       ALLOW_DEV_AUTH: 'false',
       ALLOW_UPLOADS: 'false',
+      ENABLE_LIVE_LOCATION: 'true',
       EMAIL_FROM: 'Nexus <hello@nexus.test>',
       EMAIL_API_URL: 'https://mailer.nexus.test/send',
       EMAIL_API_TOKEN: 'test-only-token',
     },
   }
 }
+
+test('live-event routes are unavailable unless the environment enables them', async (t) => {
+  const { env, sqlite } = testEnvironment()
+  t.after(() => sqlite.close())
+  env.ENABLE_LIVE_LOCATION = 'false'
+  const response = await worker.fetch(new Request('https://api.nexus.test/v1/live-events/transitions', { method: 'POST' }), env)
+  assert.equal(response.status, 404)
+  assert.equal((await response.json()).error.code, 'feature_disabled')
+})
 
 test('Circle timezone and overnight migration preserves existing availability', () => {
   const database = new DatabaseSync(':memory:')

@@ -339,6 +339,62 @@ svg {
   color: rgba(160, 175, 195, 0.75) !important;
 }
 
+/* Project Eclipse: cinematic shell and the interactive, dependency-free globe. */
+.eclipse-landing {
+  --eclipse-ink: #090807;
+  --eclipse-copper: #ff684d;
+  background:
+    radial-gradient(ellipse at 76% 34%, rgba(132, 36, 20, .17), transparent 31rem),
+    radial-gradient(ellipse at 11% 83%, rgba(93, 35, 22, .12), transparent 25rem),
+    var(--eclipse-ink);
+}
+.eclipse-header { position: relative; z-index: 4; display: flex; align-items: center; justify-content: space-between; max-width: 1440px; margin: 0 auto; padding: 22px clamp(20px, 5vw, 76px); border-bottom: 1px solid rgba(255,255,255,.07); }
+.eclipse-brand { display: flex; align-items: center; gap: 24px; }
+.eclipse-brand > span, .eclipse-footer > span { color: rgba(255,255,255,.43); font-size: 9px; letter-spacing: .24em; }
+.eclipse-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(440px, .95fr); align-items: center; gap: clamp(24px, 5vw, 84px); width: min(1320px, 100%); min-height: min(740px, calc(100svh - 76px)); margin: 0 auto; padding: 32px clamp(20px, 5vw, 70px) 82px; }
+.eclipse-hero-copy { position: relative; z-index: 2; padding: 30px 0; }
+.eclipse-kicker { display: flex; align-items: center; gap: 10px; color: #ff846d; font-size: 10px; letter-spacing: .27em; }
+.eclipse-kicker-dot, .eclipse-card-pulse { width: 7px; height: 7px; border-radius: 50%; background: #ff765d; box-shadow: 0 0 16px #ff654a; }
+.eclipse-hero h1 { margin: 24px 0 0; font-size: clamp(58px, 7.8vw, 112px); font-weight: 500; line-height: .91; letter-spacing: -.075em; }
+.eclipse-hero h1 em, .eclipse-manifesto h2 em { color: #ff755e; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+.eclipse-lede { max-width: 470px; margin-top: 28px; color: rgba(241,234,228,.67); font-size: clamp(15px, 1.35vw, 18px); line-height: 1.75; }
+.eclipse-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+.eclipse-action-note { color: rgba(255,255,255,.42); font-size: 11px; }
+.eclipse-proofline { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; margin-top: 55px; color: rgba(255,255,255,.53); font-size: 9px; letter-spacing: .12em; }
+.eclipse-proofline span { display: flex; align-items: center; gap: 7px; }
+.eclipse-proofline svg { width: 13px; height: 13px; color: #ff755e; }
+.eclipse-proofline i { width: 2px; height: 2px; border-radius: 50%; background: #ff755e; }
+.eclipse-hero-art { position: relative; display: grid; place-items: center; min-height: 510px; isolation: isolate; }
+.eclipse-orb-index { position: absolute; top: 18px; left: 8%; z-index: 2; display: flex; align-items: center; gap: 9px; color: rgba(255,255,255,.58); font-size: 9px; letter-spacing: .2em; }
+.eclipse-orb-index svg { color: #ff755e; }
+.eclipse-orb-index span { margin-left: 12px; color: rgba(255,255,255,.28); }
+.eclipse-orb { position: relative; width: 100%; height: 100%; min-height: inherit; display: grid; place-items: center; isolation: isolate; }
+.eclipse-orb-hero { width: min(100%, 600px); height: 500px; min-height: 0; }
+.eclipse-orb-halo { position: absolute; width: 65%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,88,53,.16), rgba(190,54,28,.06) 41%, transparent 72%); filter: blur(14px); }
+.eclipse-orb-canvas { position: relative; z-index: 1; display: block; width: 67%; height: 76%; cursor: grab; pointer-events: auto !important; touch-action: pan-y; filter: drop-shadow(0 0 34px rgba(255,83,50,.23)); }
+.eclipse-orb-canvas:active { cursor: grabbing; }
+.eclipse-orb-orbit { position: absolute; z-index: 0; width: 90%; height: 35%; border: 1px solid rgba(255,128,87,.22); border-radius: 50%; transform: rotate(-24deg); }
+.eclipse-orb-orbit-one { animation: eclipse-orbit 24s linear infinite; }
+.eclipse-orb-orbit-two { width: 100%; height: 47%; border-color: rgba(255,226,203,.1); transform: rotate(43deg); animation: eclipse-orbit 33s linear infinite reverse; }
+.eclipse-orb-node { position: absolute; z-index: 2; width: 7px; height: 7px; border: 1px solid #ffd6b4; border-radius: 50%; background: #ff7458; box-shadow: 0 0 15px 4px rgba(255,93,58,.55); }
+.eclipse-orb-node-a { top: 28%; left: 22%; }.eclipse-orb-node-b { top: 63%; right: 14%; width: 5px; height: 5px; }.eclipse-orb-node-c { bottom: 20%; left: 31%; width: 4px; height: 4px; }
+.eclipse-orb-caption { position: absolute; right: 2%; bottom: 17%; z-index: 3; display: grid; gap: 6px; color: rgba(255,255,255,.56); font-size: 8px; letter-spacing: .2em; }
+.eclipse-orb-caption span + span { color: rgba(255,255,255,.3); font-size: 7px; }
+.eclipse-floating-card { position: absolute; right: 0; bottom: 14%; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 13px 15px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(18,14,13,.78); box-shadow: 0 20px 60px rgba(0,0,0,.28); backdrop-filter: blur(16px); }
+.eclipse-floating-card > div { display: grid; gap: 5px; }.eclipse-floating-card small { color: #ff856c; font-size: 8px; letter-spacing: .14em; }.eclipse-floating-card strong { font-size: 12px; font-weight: 500; }.eclipse-floating-card > svg { color: rgba(255,255,255,.45); }
+.eclipse-card-pulse { width: 6px; height: 6px; flex: 0 0 auto; }
+.eclipse-art-footnote { position: absolute; left: 7%; bottom: 7%; display: flex; align-items: center; gap: 7px; color: rgba(255,255,255,.38); font-size: 9px; }.eclipse-art-footnote svg { color: #ff846d; }
+.eclipse-scroll-mark { position: absolute; bottom: 29px; left: clamp(20px, 5vw, 70px); display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.35); font-size: 8px; letter-spacing: .2em; }.eclipse-scroll-mark div { width: 50px; height: 1px; background: linear-gradient(90deg, #ff755e, transparent); }
+.eclipse-manifesto { display: grid; grid-template-columns: minmax(220px,.75fr) minmax(0,1.6fr); gap: 40px; max-width: 1320px; margin: 0 auto; padding: 108px clamp(20px, 5vw, 70px) 100px; border-top: 1px solid rgba(255,255,255,.08); }
+.eclipse-manifesto-heading > span { color: #ff846d; font-size: 9px; letter-spacing: .24em; }.eclipse-manifesto h2 { margin-top: 20px; font-size: clamp(36px, 4vw, 56px); font-weight: 500; line-height: .98; letter-spacing: -.055em; }
+.eclipse-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }.eclipse-steps article { position: relative; min-height: 230px; padding: 22px; border: 1px solid rgba(255,255,255,.09); border-radius: 18px; background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); }.eclipse-steps article > span { position: absolute; top: 22px; right: 22px; color: rgba(255,255,255,.3); font-size: 9px; letter-spacing: .12em; }.eclipse-step-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(255,112,82,.28); border-radius: 12px; color: #ff836a; background: rgba(255,105,74,.07); }.eclipse-step-icon svg { width: 17px; height: 17px; }.eclipse-steps h3 { margin-top: 30px; font-size: 14px; font-weight: 500; }.eclipse-steps p { margin-top: 9px; color: rgba(241,234,228,.52); font-size: 11px; line-height: 1.65; }
+.eclipse-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1320px; margin: auto; padding: 22px clamp(20px, 5vw, 70px) 30px; border-top: 1px solid rgba(255,255,255,.07); }.eclipse-footer button { display: flex; align-items: center; gap: 7px; color: rgba(255,255,255,.48); font-size: 10px; }.eclipse-footer button b { display: inline-flex; align-items: center; gap: 3px; color: #ff836a; font-weight: 500; }
+.eclipse-home-greeting { position: relative; min-height: 116px; overflow: hidden; isolation: isolate; }.eclipse-home-greeting > :not(.eclipse-orb) { position: relative; z-index: 2; }.eclipse-home-greeting h1, .eclipse-home-greeting p { max-width: 76%; }.eclipse-orb-home { position: absolute; top: -60px; right: -46px; z-index: 1; width: 190px; height: 205px; min-height: 0; opacity: .88; }.eclipse-orb-home .eclipse-orb-canvas { width: 72%; height: 76%; }.eclipse-orb-home .eclipse-orb-orbit-one { width: 115%; height: 34%; }.eclipse-orb-home .eclipse-orb-orbit-two { width: 120%; height: 49%; }.eclipse-orb-home .eclipse-orb-caption { display: none; }.eclipse-orb-home .eclipse-orb-halo { width: 84%; }
+@keyframes eclipse-orbit { to { transform: rotate(336deg); } }
+@media (max-width: 850px) { .eclipse-hero { grid-template-columns: 1fr; gap: 0; padding-top: 58px; }.eclipse-hero-copy { padding: 0; }.eclipse-hero h1 { font-size: clamp(60px, 12vw, 94px); }.eclipse-hero-art { min-height: 390px; margin-top: -5px; }.eclipse-orb-hero { height: 400px; }.eclipse-floating-card { right: 1%; bottom: 10%; }.eclipse-art-footnote { bottom: 3%; }.eclipse-manifesto { grid-template-columns: 1fr; gap: 35px; padding-top: 74px; } }
+@media (max-width: 560px) { .eclipse-header { padding: 13px 17px; }.eclipse-brand { gap: 10px; }.eclipse-brand > span { display:none; }.eclipse-hero { min-height: auto; padding: 51px 20px 66px; }.eclipse-hero h1 { margin-top: 19px; font-size: clamp(57px, 15vw, 78px); }.eclipse-lede { margin-top: 19px; font-size: 14px; line-height: 1.65; }.eclipse-actions { align-items: flex-start; flex-direction: column; gap: 10px; margin-top: 22px; }.eclipse-proofline { gap: 8px; margin-top: 28px; font-size: 7px; }.eclipse-proofline span { gap: 4px; }.eclipse-proofline svg { width: 11px; }.eclipse-proofline i { display: none; }.eclipse-hero-art { min-height: 300px; margin: 0 -20px; }.eclipse-orb-hero { height: 310px; }.eclipse-orb-index { top: 10px; left: 9%; font-size: 8px; }.eclipse-floating-card { right: 4%; bottom: 7%; padding: 10px 12px; }.eclipse-floating-card strong { font-size: 11px; }.eclipse-art-footnote { left: 10%; bottom: 1%; font-size: 8px; }.eclipse-orb-caption { right: 7%; bottom: 18%; }.eclipse-scroll-mark { display:none; }.eclipse-manifesto { padding: 58px 20px 60px; }.eclipse-steps { grid-template-columns: 1fr; gap: 10px; }.eclipse-steps article { min-height: 170px; }.eclipse-steps h3 { margin-top: 20px; }.eclipse-footer { flex-wrap: wrap; padding: 18px 20px 26px; }.eclipse-footer > span { order: 3; width: 100%; }.eclipse-home-greeting { min-height: 120px; }.eclipse-orb-home { top: -55px; right: -60px; width: 165px; height: 190px; opacity: .74; } }
+@media (prefers-reduced-motion: reduce) { .eclipse-orb-orbit-one, .eclipse-orb-orbit-two { animation: none; } }
+
 /* Stagger delays for lists */
 .stagger-1 { animation-delay: 0.1s; }
 .stagger-2 { animation-delay: 0.2s; }

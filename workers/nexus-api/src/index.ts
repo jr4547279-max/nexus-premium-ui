@@ -10,6 +10,7 @@ interface Env {
   AUTH_MODE?: string;
   ALLOW_DEV_AUTH?: string;
   ALLOW_UPLOADS?: string;
+  ENABLE_LIVE_LOCATION?: string;
   EMAIL_FROM?: string;
   EMAIL_API_URL?: string;
   EMAIL_API_TOKEN?: string;
@@ -200,6 +201,11 @@ function timeZoneIsValid(value: unknown): value is string {
 async function handle(request: Request, env: Env): Promise<ApiResult | Response> {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
+
+  // Live location stays disabled in Eclipse previews until the owner explicitly enables it.
+  if (path.startsWith("/v1/live-events") && env.ENABLE_LIVE_LOCATION !== "true") {
+    return fail(404, "feature_disabled", "Live events are not enabled in this environment.");
+  }
   const secure = url.protocol === "https:";
   if (request.method === "OPTIONS") return { status: 204, body: null };
   if (!path.startsWith("/v1/")) return fail(404, "not_found", "Route not found.");

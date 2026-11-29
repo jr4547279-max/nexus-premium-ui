@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "nexus-web-dev",
+  "name": "nexus-web-eclipse",
   "account_id": "df3a08e3d935460d16bd334cc3548b26",
   "workers_dev": true,
   "compatibility_date": "2026-11-14",
   "main": "./cloudflare-entry.ts",
-  "services": [{ "binding": "NEXUS_API", "service": "nexus-api-dev" }],
+  "services": [{ "binding": "NEXUS_API", "service": "nexus-api-eclipse" }],
   "assets": {
     "directory": "dist/client",
     "html_handling": "none",
