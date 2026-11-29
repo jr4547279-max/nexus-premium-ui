@@ -42,18 +42,21 @@ void main() {
   float projectedRadius = radius * 2.45 / sqrt(9.0 - radius * radius);
   float edge = projectedRadius + 0.005 * sin(angle * 5.0 + 0.5) + 0.003 * sin(angle * 11.0 - 0.8) + 0.0015 * sin(angle * 23.0 + u_time * 0.16);
   float coronaDistance = abs(r - edge);
-  float corona = exp(-coronaDistance * 96.0);
-  float outerHalo = exp(-max(r - edge, 0.0) * 16.0) * step(edge, r);
+  float corona = exp(-coronaDistance * 132.0);
+  float outside = max(r - edge, 0.0);
+  float outerHalo = exp(-outside * 25.0) * step(edge, r);
   float warmth = smoothstep(-0.96, 0.72, -cos(angle + 0.18));
-  float angularTexture = 0.78 + 0.15 * sin(angle * 7.0 + 0.7) + 0.07 * sin(angle * 19.0 - 1.3) + 0.035 * sin(angle * 37.0 + u_time * 0.2);
-  float prominenceA = pow(max(cos(angle - 2.56), 0.0), 76.0) * exp(-abs(r - edge) * 20.0);
-  float prominenceB = pow(max(cos(angle - 3.86), 0.0), 104.0) * exp(-abs(r - edge) * 24.0) * 0.58;
+  float angularTexture = 0.73 + 0.17 * sin(angle * 7.0 + 0.7) + 0.08 * sin(angle * 19.0 - 1.3) + 0.045 * sin(angle * 37.0 + u_time * 0.2);
+  float rayPattern = pow(0.5 + 0.5 * sin(angle * 31.0 + 1.1 * sin(angle * 5.0)), 12.0);
+  float rays = rayPattern * exp(-outside * 29.0) * step(edge, r);
+  float flareA = exp(-pow((angle - 2.48) / 0.031, 2.0)) * exp(-outside * 24.0) * step(edge, r);
+  float flareB = exp(-pow((angle - 3.90) / 0.045, 2.0)) * exp(-outside * 34.0) * step(edge, r);
   vec3 ember = vec3(1.0, 0.19, 0.045);
   vec3 gold = vec3(1.0, 0.58, 0.28);
   vec3 cool = vec3(0.34, 0.48, 0.61);
   vec3 coronaColor = mix(cool, mix(ember, gold, 0.34 + 0.24 * warmth), warmth);
-  vec3 color = coronaColor * (corona * angularTexture * (0.72 + 0.55 * warmth) + outerHalo * 0.075);
-  color += vec3(1.0, 0.65, 0.37) * (prominenceA * 0.42 + prominenceB * 0.26);
+  vec3 color = coronaColor * (corona * angularTexture * (0.64 + 0.48 * warmth) + outerHalo * 0.12 + rays * (0.11 + 0.13 * warmth));
+  color += vec3(1.0, 0.68, 0.40) * (flareA * 0.48 + flareB * 0.23);
   float bodyAlpha = 0.0;
 
   // Perspective ray / sphere intersection gives the body real curved normals.
@@ -69,10 +72,13 @@ void main() {
     vec3 n = normalize(vec3(cy * hit.x + sy * hit.z, hit.y, -sy * hit.x + cy * hit.z));
     n = normalize(vec3(n.x, cx * n.y - sx * n.z, sx * n.y + cx * n.z));
     float limb = pow(1.0 - max(n.z, 0.0), 18.0);
-    float surface = noise(n * 34.0) * 0.55 + noise(n * 83.0) * 0.3 + noise(n * 151.0) * 0.15;
-    vec3 body = vec3(0.0025, 0.0032, 0.0045) + vec3(0.005, 0.004, 0.003) * surface;
-    body += vec3(0.022, 0.0065, 0.0025) * limb * (0.36 + 0.64 * warmth);
-    body += vec3(0.002, 0.005, 0.009) * limb * (1.0 - warmth) * 0.62;
+    float surface = noise(n * 22.0) * 0.55 + noise(n * 57.0) * 0.3 + noise(n * 113.0) * 0.15;
+    vec3 lightDirection = normalize(vec3(-0.72, 0.26, 0.64));
+    float reflectedLight = pow(max(dot(n, lightDirection), 0.0), 1.35);
+    vec3 body = vec3(0.010, 0.012, 0.015) + vec3(0.008, 0.009, 0.011) * surface;
+    body += vec3(0.016, 0.011, 0.009) * reflectedLight;
+    body += vec3(0.026, 0.008, 0.0035) * limb * (0.34 + 0.66 * warmth);
+    body += vec3(0.004, 0.008, 0.013) * limb * (1.0 - warmth) * 0.72;
     color = body;
     bodyAlpha = 1.0;
   }
