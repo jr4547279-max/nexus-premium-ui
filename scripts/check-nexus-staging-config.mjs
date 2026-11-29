@@ -24,7 +24,7 @@ const checks = [
   ['no KV-backed Durable Object migration is configured', !/"new_classes"\s*:/.test(api)],
   ['live-event location collection remains disabled in the frontend by default', /liveLocation:\s*isExperimentalFeatureEnabled/.test(await readFile('nexus-premium-ui/lib/experimental-features.ts', 'utf8')) && !/NEXT_PUBLIC_NEXUS_LIVE_LOCATION\s*:\s*"(true|1)"/.test(frontend)],
   ['new live events require per-user location consent and clear location retention on migration', liveLocationMigration.includes('CREATE TABLE live_location_consents') && liveLocationMigration.includes('DELETE FROM live_locations') && liveLocationMigration.includes('sharing_enabled=0')],
-  ['API config retains the unprovisioned D1 placeholder', /00000000-0000-4000-8000-000000000000/.test(api)],
+  ['API config binds the exact provisioned Nexus D1 database', /"database_id"\s*:\s*"6883e6dd-b4ed-46cd-bbf2-e4f1612cb235"/.test(api)],
   ['workflow has no push, pull_request, or schedule trigger', !/^\s{2}(push|pull_request|schedule):/m.test(workflow)],
   ['manual preflight includes Resend test-mode configuration', workflow.includes('NEXUS_RESEND_TEST_MODE: ${{ vars.NEXUS_RESEND_TEST_MODE }}')],
   ['preflight inventories Durable Objects namespaces read-only', /workers\/durable_objects\/namespaces\?page=1&per_page=100/.test(await readFile('scripts/nexus-cloudflare-preflight.mjs', 'utf8'))],

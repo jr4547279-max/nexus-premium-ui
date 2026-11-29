@@ -42,7 +42,7 @@ async function photonSuggestions(q: string, bias?: { lat: number; lng: number })
   const timeout = setTimeout(() => controller.abort(), 5000)
   try {
     const response = await fetch(`https://photon.komoot.io/api/?${params}`, {
-      headers: { Accept: 'application/json', 'User-Agent': 'NexusSocialPlanner/1.0 (+https://nexus-web-dev.jayrussell99999.workers.dev)' },
+      headers: { Accept: 'application/json', 'User-Agent': 'NexusSocialPlanner/1.0 (+https://nexus-web-dev.jr4547279.workers.dev)' },
       signal: controller.signal,
     })
     if (!response.ok) throw new Error(`Location search returned HTTP ${response.status}.`)

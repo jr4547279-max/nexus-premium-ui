@@ -1,57 +1,52 @@
 # Nexus staging infrastructure register
 
-**Status: provisioning blocked; no staging resources have been created or deployed in the selected account.**
+**Status: database provisioned; API Worker and foundation frontend deployment are blocked on GitHub deployment credentials and email setup.**
 
-Last checked: 2026-11-29. This register separates account facts verified through the connected Cloudflare API from items that still need dashboard or GitHub Actions access.
+Last checked: 2026-11-29. This register excludes secret values. Cloudflare identity and resources were checked with the connected API; Free-plan status is based on the owner’s direct dashboard observation because this API connection lacks billing read access.
 
 ## Target and current state
 
 | Item | Registered value | State |
 | --- | --- | --- |
-| Cloudflare account | `df3a08e3d935460d16bd334cc3548b26` (`…8b26`) | Verified as the sole connected account and owner-selected target |
-| Cloudflare account type | `standard` | Verified; this does not establish the Workers billing plan |
-| Workers | `nexus-web-dev`, `nexus-api-dev` | Both absent when inspected |
-| Frontend URL | `https://nexus-web-dev.<workers.dev-subdomain>.workers.dev` | Pending account subdomain setup; this is a pattern, not a live URL |
-| API URL | No public URL by design | API is reached through the frontend Worker service binding |
-| D1 database | `nexus-app-dev` | Absent when inspected; planned location `weur` |
-| D1 database ID | Not assigned | Set by the manual workflow after creation |
-| Durable Objects | One SQLite-backed `CircleRoom` class shared by the two bindings | Namespace absent when inspected; provisioned by the API Worker migration |
-| GitHub source | `jr4547279-max/nexus-premium-ui`, `feature/nexus-foundation` | Verified branch head before this reset work: `d2a1afb4e6c32e3b28bc212290bb576d4ab760f8` |
-| Deployed commit | None | No deployment to this account has occurred |
+| Cloudflare account | `df3a08e3d935460d16bd334cc3548b26` (`…8b26`) | API-verified selected account |
+| Cloudflare plan | Workers Free; dashboard showed 100,000 daily requests | Owner observed in dashboard; billing API is not readable by this connection |
+| workers.dev subdomain | `jr4547279.workers.dev` | API-verified |
+| Existing frontend Worker | `nexus-web-dev` | API inventory confirms it exists; owner reports it currently serves temporary Hello World code |
+| Current preview URL | `https://nexus-web-dev.jr4547279.workers.dev` | Owner supplied; temporary Hello World deployment, not the Nexus app |
+| API Worker | `nexus-api-dev` | Not yet created |
+| D1 database | `nexus-app-dev` | Created in EU jurisdiction (`EEUR` primary); no historical/user data migrated |
+| D1 database ID | `6883e6dd-b4ed-46cd-bbf2-e4f1612cb235` | API-verified |
+| D1 schema | Six migrations, 29 tables including `d1_migrations` | Verified by read-only SQL inspection after migration; no application data inserted |
+| Durable Objects | `CircleRoom` SQLite class | Not yet provisioned; created by API Worker deployment migration |
+| GitHub source | `jr4547279-max/nexus-premium-ui`, `feature/nexus-foundation` | Branch is the manual staging target; deployment workflow is workflow-dispatch only |
+| Intended commit | Updated staging-account config and register | Must record exact SHA after the changes are committed/pushed |
+| Deployed foundation commit | None | Current frontend still has temporary Hello World; API Worker is absent |
 
-The current Cloudflare connection cannot read subscription details because it lacks `billing:read`. The connected dashboard opened at a sign-in page, so the account's Workers plan and Workers.dev subdomain could not be verified or configured. No Cloudflare resources were changed.
+## Environment configuration
 
-## Planned environment settings
+The frontend config pins `nexus-web-dev` to the selected account and binds the service name `nexus-api-dev`. API config pins `nexus-api-dev` to the selected account and exact D1 ID above; API direct `workers.dev` exposure and uploads remain disabled. `APP_ORIGIN` and `PUBLIC_APP_URL` use the current preview origin. Experimental live-location stays disabled unless explicitly enabled; new live events require member-level consent and migration clears prior location rows.
 
-The Wrangler files pin both Workers to the selected account. The API uses `nexus-app-dev`, `weur`, one SQLite-backed Durable Object class, and a service binding from `nexus-web-dev` to `nexus-api-dev`. Uploads stay disabled, no R2 bucket is configured, and the experimental live-location and Nexus Earth UI flags stay off by default.
+Authentication is production-mode email magic-link authentication. The API needs an email-provider send key and sender address as Worker secrets. Neither has been installed. A Nexus-only Resend key and safe sender configuration are mandatory; do not reuse NumerVault credentials. Resend test sender restrictions do not support general two-recipient testing.
 
-Authentication uses email magic links. The API receives the email-provider token and sender address as Worker secrets during the manual deploy; neither value belongs in this file or source control. The GitHub Actions workflow expects a Nexus-only Resend sending key, the verified sender/test-mode settings, paid-overage protection, and an active Cloudflare token scoped to the selected account. The exact requirements are enforced in `.github/workflows/nexus-staging.yml` and `scripts/nexus-cloudflare-preflight.mjs`.
+## Manual deployment requirements
 
-## Free plan limits to monitor
+The GitHub Actions workflow `.github/workflows/nexus-staging.yml` supports only manual `workflow_dispatch` on `feature/nexus-foundation`; default operation is read-only `preflight`. Before dispatching `deploy`, the repository must have a scoped Cloudflare API token and the required Nexus-only Resend secret, sender/configuration variables, Free-plan/usage confirmations, and Worker permission confirmations. The connected GitHub tool cannot inspect or set encrypted secrets, repository variables, or dispatch the workflow, so their state is unknown and deployment is currently blocked.
 
-Cloudflare's official pricing documentation currently lists the Workers Free limits as 100,000 requests per day and 10 ms CPU per invocation. D1 allows up to 10 databases, 5 million rows read per day, 100,000 rows written per day, and 5 GB aggregate storage. SQLite-backed Durable Objects are available on Free; the current published allowance is 100,000 requests and 13,000 GB-s per day. Exceeding free limits can cause requests or database operations to fail. The exact account plan and current usage must still be checked in the account dashboard before deployment.
+Once configured, run preflight first. It builds, tests, dry-runs and checks the exact account/resource targets. Then manually dispatch `deploy`; it applies migrations only to this new Nexus database, deploys only `nexus-api-dev` and the existing `nexus-web-dev`, installs only Nexus email secrets, and verifies the public frontend health route. No automated deployment trigger is configured.
 
-- [Workers pricing and limits](https://developers.cloudflare.com/workers/platform/pricing/)
-- [D1 pricing and limits](https://developers.cloudflare.com/d1/platform/pricing/)
-- [Durable Objects pricing and limits](https://developers.cloudflare.com/durable-objects/platform/pricing/)
+## Free-tier controls
 
-## Deployment procedure
+The dashboard observation confirms the Workers Free daily request allowance displayed as 100,000. The API could not independently read billing/subscription state. Keep all services on Cloudflare Free, review actual usage in the dashboard before each deploy, and stop if Cloudflare requests an upgrade or paid service. No paid plan, trial, custom domain, R2, or production resource is configured.
 
-1. In the `…8b26` account, confirm Workers Free, current usage, and a workers.dev subdomain. Do not enable a paid plan or add a paid service.
-2. In the repository's GitHub Actions configuration, provide the required Cloudflare and Nexus-only email secrets and confirmation variables. Never place secret values in the repository or this register.
-3. Run **Nexus staging (manual only)** on `feature/nexus-foundation` with operation `preflight`. It builds and tests the code, dry-runs both Workers, checks the selected account ID and inventories Workers, D1, and Durable Objects without changing Cloudflare.
-4. If every preflight check passes, run the same workflow with operation `deploy`. It creates only `nexus-app-dev` in `weur` if absent, applies the migrations to that database, deploys `nexus-api-dev`, sets the two email secrets on that Worker, deploys `nexus-web-dev`, then checks the frontend and backend health endpoint.
-5. Record the resulting D1 UUID, frontend workers.dev URL, API deployment version, frontend deployment version, and deployed commit SHA here after successful verification.
+## Rollback
 
-The workflow has no push, pull-request, or scheduled deployment trigger. It does not target production, R2, NumerVault, or another Cloudflare account.
+The frontend Worker currently has only the owner-reported temporary Hello World deployment. Before the first Nexus deploy, record its Cloudflare deployment version as rollback target. For a failed release, use Workers & Pages → the affected Worker → Deployments → rollback to its prior successful version; restore both Workers to their recorded versions, then verify the frontend and API health checks. Do not delete the D1 database. Schema rollback is forward-only: do not reverse migrations or modify the database manually; prepare a corrective migration if required.
 
-## Rollback procedure
+## Current blockers
 
-The account has no existing Nexus deployment to restore. After the first successful deployment, record the prior successful version IDs for both Workers before each subsequent release. If a staging release fails, use **Workers & Pages → the affected Worker → Deployments → select the previous successful version → Rollback** for `nexus-web-dev` and `nexus-api-dev`, then verify `/health` and the frontend. Do not delete the Workers or database. D1 migrations must be forward-compatible; the workflow applies migrations only to this newly provisioned staging database, and rollback does not reverse schema migrations.
+- GitHub’s Nexus-specific Cloudflare token, Resend key, repository/environment variables, and protected-environment state are not visible through the connected GitHub tool.
+- Production-mode authentication cannot send email until a Nexus-only provider key and sender are configured.
+- The existing frontend Worker still serves temporary Hello World; the API Worker and its SQLite Durable Object class are not deployed.
+- Cloudflare Free status is owner-observed in the dashboard, not independently confirmed through billing API scope.
 
-## Outstanding blockers
-
-- The current Cloudflare connector lacks the `billing:read` scope, and the dashboard is signed out; Workers Free eligibility and current usage are unverified.
-- The account has no workers.dev subdomain. Cloudflare's API directs first-time setup through Workers & Pages in the dashboard.
-- The GitHub Actions token, email key, and repository environment/variable values cannot be inspected or managed through the available GitHub connection. The manual preflight must confirm them before deploy.
-- No live preview URL exists in this account until the subdomain is set and both Workers are deployed.
+No production deployment, historical-data migration, unrelated Cloudflare resource change, or paid service has been made.

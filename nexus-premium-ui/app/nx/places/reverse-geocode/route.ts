@@ -102,7 +102,7 @@ export async function GET(req: Request) {
 
     const res = await fetch(url, {
       headers: {
-        'User-Agent': 'NexusSocialPlanner/1.0 (+https://nexus-web-dev.jayrussell99999.workers.dev)',
+        'User-Agent': 'NexusSocialPlanner/1.0 (+https://nexus-web-dev.jr4547279.workers.dev)',
         'Accept-Language': 'en',
       },
     })

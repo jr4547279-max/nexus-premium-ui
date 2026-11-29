@@ -23,7 +23,7 @@ export async function GET(req: Request) {
     const response = await fetch(endpoint, {
       headers: {
         Accept: 'application/json',
-        'User-Agent': 'NexusSocialPlanner/1.0 (+https://nexus-web-dev.jayrussell99999.workers.dev)',
+        'User-Agent': 'NexusSocialPlanner/1.0 (+https://nexus-web-dev.jr4547279.workers.dev)',
       },
       signal: controller.signal,
     })

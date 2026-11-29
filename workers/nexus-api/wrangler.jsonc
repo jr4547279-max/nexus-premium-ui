@@ -10,7 +10,7 @@
     {
       "binding": "DB",
       "database_name": "nexus-app-dev",
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      "database_id": "6883e6dd-b4ed-46cd-bbf2-e4f1612cb235",
       "migrations_dir": "migrations"
     }
   ],
@@ -24,8 +24,8 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CircleRoom"] }],
   "vars": {
-    "APP_ORIGIN": "https://nexus-web-dev.jayrussell99999.workers.dev",
-    "PUBLIC_APP_URL": "https://nexus-web-dev.jayrussell99999.workers.dev",
+    "APP_ORIGIN": "https://nexus-web-dev.jr4547279.workers.dev",
+    "PUBLIC_APP_URL": "https://nexus-web-dev.jr4547279.workers.dev",
     "AUTH_MODE": "production",
     "ALLOW_DEV_AUTH": "false",
     "ALLOW_UPLOADS": "false",

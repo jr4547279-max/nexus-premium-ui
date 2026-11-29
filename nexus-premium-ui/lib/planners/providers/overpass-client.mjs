@@ -182,7 +182,7 @@ async function requestEndpoint(endpoint, query, options) {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
           Accept: 'application/json',
-          'User-Agent': 'NexusSocialPlanner/1.0 (+https://nexus-web-dev.jayrussell99999.workers.dev)',
+          'User-Agent': 'NexusSocialPlanner/1.0 (+https://nexus-web-dev.jr4547279.workers.dev)',
         },
         body: `data=${encodeURIComponent(query)}`,
         signal: controller.signal,
