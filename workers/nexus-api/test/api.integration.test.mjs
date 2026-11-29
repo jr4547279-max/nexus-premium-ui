@@ -1,4 +1,239 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíëßvN‹Z–‹­¦ëeŠw¬Õ¥µÁ½ÉÐÑ•ÍÐ™É½´€¹½‘”éÑ•ÍÐœ)¥µÁ½ÉÐ…ÍÍ•ÉÐ™É½´€¹½‘”é…ÍÍ•ÉÐ½ÍÑÉ¥Ðœ)¥µÁ½ÉÐìÉ•…‘¥±•Må¹Œô™É½´€¹½‘”é™Ìœ)¥µÁ½ÉÐì…Ñ…‰…Í•Må¹Œô™É½´€¹½‘”éÍÅ±¥Ñ”œ)¥µÁ½ÉÐÝ½É­•È™É½´€œ¸¸½ÍÉŒ½¥¹‘•à¹ÑÌœ()™Õ¹Ñ¥½¸±½…±Ä¡‘…Ñ…‰…Í”¤ì(€½¹ÍÐÝÉ…À€ô€¡ÍÅ°°Ù…±Õ•Ì€ômt¤€ôø€¡ì(€€€‰¥¹ ¸¸¹¹•áÑY…±Õ•Ì¤ìÉ•ÑÕÉ¸ÝÉ…À¡ÍÅ°°¹•áÑY…±Õ•Ì¤ô°(€€€…Íå¹Œ™¥ÉÍÐ¡½±Õµ¸¤ì(€€€€€½¹ÍÐÉ½Ü€ô‘…Ñ…‰…Í”¹ÁÉ•Á…É”¡ÍÅ°¤¹•Ð ¸¸¹Ù…±Õ•Ì¤(€€€€€É•ÑÕÉ¸½±Õµ¸€üÉ½Üü¹m½±Õµ¹t€üü¹Õ±°€èÉ½Ü€üü¹Õ±°(€€€ô°(€€€…Íå¹Œ…±° ¤ìÉ•ÑÕÉ¸ìÉ•ÍÕ±ÑÌè‘…Ñ…‰…Í”¹ÁÉ•Á…É”¡ÍÅ°¤¹…±° ¸¸¹Ù…±Õ•Ì¤ôô°(€€€…Íå¹ŒÉÕ¸ ¤ì(€€€€€½¹ÍÐÉ•ÍÕ±Ð€ô‘…Ñ…‰…Í”¹ÁÉ•Á…É”¡ÍÅ°¤¹ÉÕ¸ ¸¸¹Ù…±Õ•Ì¤(€€€€€É•ÑÕÉ¸ìÍÕ•ÍÌèÑÉÕ”°µ•Ñ„èì¡…¹•Ìè9Õµ‰•È¡É•ÍÕ±Ð¹¡…¹•Ì¤°±…ÍÑ}É½Ý}¥è9Õµ‰•È¡É•ÍÕ±Ð¹±…ÍÑ%¹Í•ÉÑI½Ý¥¤ôô(€€€ô°(€ô¤(€É•ÑÕÉ¸ì(€€€ÁÉ•Á…É”¡ÍÅ°¤ìÉ•ÑÕÉ¸ÝÉ…À¡ÍÅ°¤ô°(€€€…Íå¹Œ‰…Ñ ¡ÍÑ…Ñ•µ•¹ÑÌ¤ì(€€€€€‘…Ñ…‰…Í”¹•á•Œ 	%8œ¤(€€€€€ÑÉäì(€€€€€€€½¹ÍÐÉ•ÍÕ±ÑÌ€ômt(€€€€€€€™½È€¡½¹ÍÐÍÑ…Ñ•µ•¹Ð½˜ÍÑ…Ñ•µ•¹ÑÌ¤É•ÍÕ±ÑÌ¹ÁÕÍ ¡…Ý…¥ÐÍÑ…Ñ•µ•¹Ð¹ÉÕ¸ ¤¤(€€€€€€€‘…Ñ…‰…Í”¹•á•Œ =55%Pœ¤(€€€€€€€É•ÑÕÉ¸É•ÍÕ±ÑÌ(€€€€€ô…Ñ €¡•ÉÉ½È¤ì(€€€€€€€‘…Ñ…‰…Í”¹•á•Œ I=11	,œ¤(€€€€€€€Ñ¡É½Ü•ÉÉ½È(€€€€€ô(€€€ô°(€ô)ô()™Õ¹Ñ¥½¸Ñ•ÍÑ¹Ù¥É½¹µ•¹Ð ¤ì(€½¹ÍÐÍÅ±¥Ñ”€ô¹•Ü…Ñ…‰…Í•Må¹Œ œéµ•µ½Éäèœ¤(€ÍÅ±¥Ñ”¹•á•Œ AI5™½É•¥¹}­•åÌ€ô=8œ¤(€™½È€¡½¹ÍÐ™¥±”½˜lœÀÀÀÅ}¥¹¥Ñ¥…°¹ÍÅ°œ°€œÀÀÀÉ}Í½¥…±}±¥Ù”¹ÍÅ°œ°€œÀÀÀÍ}½±‘•¹}Á±…¹}¥‘•µÁ½Ñ•¹ä¹ÍÅ°œ°€œÀÀÀÑ}¥É±•}Ñ¥µ•é½¹•}½Ù•É¹¥¡Ð¹ÍÅ°œ°€œÀÀÀÕ}…Ù…¥±…‰¥±¥Ñå}ÍÕ‰µ¥ÍÍ¥½¹}ÍÑ…ÑÕÌ¹ÍÅ°œ°€œÀÀÀÙ}±¥Ù•}±½…Ñ¥½¹}½¹Í•¹Ð¹ÍÅ°t¤ì(€€€ÍÅ±¥Ñ”¹•á•Œ¡É•…‘¥±•Må¹Œ¡¹•ÜUI0¡€¸¸½µ¥É…Ñ¥½¹Ì¼‘í™¥±•õ€°¥µÁ½ÉÐ¹µ•Ñ„¹ÕÉ°¤°€ÕÑ˜àœ¤¤(€ô(€½¹ÍÐÉ½½´€ôì¥‘É½µ9…µ”è€¡¹…µ”¤€ôø¹…µ”°•Ðè€ ¤€ôø€¡ì™•Ñ è…Íå¹Œ€ ¤€ôø¹•ÜI•ÍÁ½¹Í”¡¹Õ±°°ìÍÑ…ÑÕÌè€ÈÀÐô¤ô¤ô(€½¹ÍÐ½‰©•ÑÌ€ô¹•Ü5…À ¤(€É•ÑÕÉ¸ì(€€€ÍÅ±¥Ñ”°(€€€½‰©•ÑÌ°(€€€•¹Øèì(€€€€€è±½…±Ä¡ÍÅ±¥Ñ”¤°(€€€€€UA1=Lèì(€€€€€€€…Íå¹ŒÁÕÐ¡­•ä°‰½‘ä°½ÁÑ¥½¹Ì¤ì½‰©•ÑÌ¹Í•Ð¡­•ä°ì‰½‘äè…Ý…¥Ð¹•ÜI•ÍÁ½¹Í”¡‰½‘ä¤¹…ÉÉ…å	Õ™™•È ¤°½ÁÑ¥½¹Ìô¤ô°(€€€€€€€…Íå¹Œ•Ð¡­•ä¤ì(€€€€€€€€€½¹ÍÐ¥Ñ•´€ô½‰©•ÑÌ¹•Ð¡­•ä¤(€€€€€€€€€É•ÑÕÉ¸¥Ñ•´€üì‰½‘äè¥Ñ•´¹‰½‘ä°¡ÑÑÁ5•Ñ…‘…Ñ„è¥Ñ•´¹½ÁÑ¥½¹Ìü¹¡ÑÑÁ5•Ñ…‘…Ñ„ô€è¹Õ±°(€€€€€€€ô°(€€€€€€€…Íå¹Œ‘•±•Ñ”¡­•ä¤ì½‰©•ÑÌ¹‘•±•Ñ”¡­•ä¤ô°(€€€€€ô°(€€€€€%I1}I==4èÉ½½´°(€€€€€1%Y}Y9Q}I==4èÉ½½´°(€€€€€AA}=I%%8è€¡ÑÑÁÌè¼½…ÁÀ¹¹•áÕÌ¹Ñ•ÍÐœ°(€€€€€AU	1%}AA}UI0è€¡ÑÑÁÌè¼½…ÁÀ¹¹•áÕÌ¹Ñ•ÍÐœ°(€€€€€UQ!}5=è€‘•Ù•±½Áµ•¹Ðœ°(€€€€€11=]}Y}UQ è€™…±Í”œ°(€€€€€11=]}UA1=Lè€™…±Í”œ°(€€€€€5%1}I=4è€9•áÕÌ€ñ¡•±±½¹•áÕÌ¹Ñ•ÍÐøœ°(€€€€€5%1}A%}UI0è€¡ÑÑÁÌè¼½µ…¥±•È¹¹•áÕÌ¹Ñ•ÍÐ½Í•¹œ°(€€€€€5%1}A%}Q=-8è€Ñ•ÍÐµ½¹±äµÑ½­•¸œ°(€€€ô°(€ô)ô()Ñ•ÍÐ ¥É±”Ñ¥µ•é½¹”…¹½Ù•É¹¥¡Ðµ¥É…Ñ¥½¸ÁÉ•Í•ÉÙ•Ì•á¥ÍÑ¥¹œ…Ù…¥±…‰¥±¥Ñäœ°€ ¤€ôøì(€½¹ÍÐ‘…Ñ…‰…Í”€ô¹•Ü…Ñ…‰…Í•Må¹Œ œéµ•µ½Éäèœ¤(€‘…Ñ…‰…Í”¹•á•Œ AI5™½É•¥¹}­•åÌ€ô=8œ¤(€™½È€¡½¹ÍÐ™¥±”½˜lœÀÀÀÅ}¥¹¥Ñ¥…°¹ÍÅ°œ°€œÀÀÀÉ}Í½¥…±}±¥Ù”¹ÍÅ°œ°€œÀÀÀÍ}½±‘•¹}Á±…¹}¥‘•µÁ½Ñ•¹ä¹ÍÅ°t¤ì(€€€‘…Ñ…‰…Í”¹•á•Œ¡É•…‘¥±•Må¹Œ¡¹•ÜUI0¡€¸¸½µ¥É…Ñ¥½¹Ì¼‘í™¥±•õ€°¥µÁ½ÉÐ¹µ•Ñ„¹ÕÉ°¤°€ÕÑ˜àœ¤¤(€ô(€‘…Ñ…‰…Í”¹ÁÉ•Á…É” ‰%9MIP%9Q<ÕÍ•ÉÌ¡¥±•µ…¥°±•µ…¥±}Ù•É¥™¥•‘}…Ð¤Y1UL ÔÄœ°ÔÅ¹•áÕÌ¹Ñ•ÍÐœ°œÈÀÈØ´ÀÄ´ÀÅPÀÀèÀÀèÀÁhœ¤ˆ¤¹ÉÕ¸ ¤(€‘…Ñ…‰…Í”¹ÁÉ•Á…É” ‰%9MIP%9Q<¥É±•Ì¡¥±¹…µ”±É•…Ñ•‘}‰ä¤Y1UL ŒÄœ°á¥ÍÑ¥¹œœ°ÔÄœ¤ˆ¤¹ÉÕ¸ ¤(€‘…Ñ…‰…Í”¹ÁÉ•Á…É” ‰%9MIP%9Q<¥É±•}µ•µ‰•ÉÌ¡¥É±•}¥±ÕÍ•É}¥±É½±”¤Y1UL ŒÄœ°ÔÄœ°½Ý¹•Èœ¤ˆ¤¹ÉÕ¸ ¤(€‘…Ñ…‰…Í”¹ÁÉ•Á…É” ‰%9MIP%9Q<…Ù…¥±…‰¥±¥Ñä¡¥±¥É±•}¥±ÕÍ•É}¥±‘…å}½™}Ý••¬±ÍÑ…ÉÑ}Ñ¥µ”±•¹‘}Ñ¥µ”¤Y1UL „Äœ°ŒÄœ°ÔÄœ°Ä°œÄàèÀÀœ°œÈÈèÀÀœ¤ˆ¤¹ÉÕ¸ ¤(€‘…Ñ…‰…Í”¹•á•Œ¡É•…‘¥±•Må¹Œ¡¹•ÜUI0 œ¸¸½µ¥É…Ñ¥½¹Ì¼ÀÀÀÑ}¥É±•}Ñ¥µ•é½¹•}½Ù•É¹¥¡Ð¹ÍÅ°œ°¥µÁ½ÉÐ¹µ•Ñ„¹ÕÉ°¤°€ÕÑ˜àœ¤¤(€‘…Ñ…‰…Í”¹•á•Œ¡É•…‘¥±•Må¹Œ¡¹•ÜUI0 œ¸¸½µ¥É…Ñ¥½¹Ì¼ÀÀÀÕ}…Ù…¥±…‰¥±¥Ñå}ÍÕ‰µ¥ÍÍ¥½¹}ÍÑ…ÑÕÌ¹ÍÅ°œ°¥µÁ½ÉÐ¹µ•Ñ„¹ÕÉ°¤°€ÕÑ˜àœ¤¤(€‘…Ñ…‰…Í”¹•á•Œ¡É•…‘¥±•Må¹Œ¡¹•ÜUI0 œ¸¸½µ¥É…Ñ¥½¹Ì¼ÀÀÀÙ}±¥Ù•}±½…Ñ¥½¹}½¹Í•¹Ð¹ÍÅ°œ°¥µÁ½ÉÐ¹µ•Ñ„¹ÕÉ°¤°€ÕÑ˜àœ¤¤(€…ÍÍ•ÉÐ¹•ÅÕ…°¡‘…Ñ…‰…Í”¹ÁÉ•Á…É” ‰M1PÑ¥µ•é½¹”I=4¥É±•Ì]!I¥ôŒÄœˆ¤¹•Ð ¤¹Ñ¥µ•é½¹”°€ÕÉ½Á”½1½¹‘½¸œ¤(€…ÍÍ•ÉÐ¹•ÅÕ…°¡‘…Ñ…‰…Í”¹ÁÉ•Á…É” ‰M1P•¹‘}‘…å}½™™Í•ÐI=4…Ù…¥±…‰¥±¥Ñä]!I¥ô„Äœˆ¤¹•Ð ¤¹•¹‘}‘…å}½™™Í•Ð°€À¤(€‘…Ñ…‰…Í”¹ÁÉ•Á…É” ‰%9MIP%9Q<…Ù…¥±…‰¥±¥Ñä¡¥±¥É±•}¥±ÕÍ•É}¥±‘…å}½™}Ý••¬±ÍÑ…ÉÑ}Ñ¥µ”±•¹‘}Ñ¥µ”±•¹‘}‘…å}½™™Í•Ð¤Y1UL „Èœ°ŒÄœ°ÔÄœ°Ä°œÈÈèÀÀœ°œÀÄèÀÀœ°Ä¤ˆ¤¹ÉÕ¸ ¤(€…ÍÍ•ÉÐ¹•ÅÕ…°¡‘…Ñ…‰…Í”¹ÁÉ•Á…É” AI5™½É•¥¹}­•å}¡•¬œ¤¹…±° ¤¹±•¹Ñ °€À¤(€‘…Ñ…‰…Í”¹±½Í” ¤)ô¤()Ñ•ÍÐ …ÕÑ¡•¹Ñ¥…Ñ•¥É±”Á±…¹¹¥¹œ©½ÕÉ¹•äÕÍ•ÌÍ…Ù•…Ù…¥±…‰¥±¥Ñä…¹•¹™½É•Ìµ•µ‰•ÉÍ¡¥Àœ°…Íå¹Œ€¡Ð¤€ôøì(€½¹ÍÐì•¹Ø°ÍÅ±¥Ñ”°½‰©•ÑÌô€ôÑ•ÍÑ¹Ù¥É½¹µ•¹Ð ¤(€Ð¹…™Ñ•È  ¤€ôøÍÅ±¥Ñ”¹±½Í” ¤¤(€½¹ÍÐÉ•…±•Ñ €ô±½‰…±Q¡¥Ì¹™•Ñ (€½¹ÍÐÍ•¹Ñ5…¥°€ômt(€±½‰…±Q¡¥Ì¹™•Ñ €ô…Íå¹Œ€¡¥¹ÁÕÐ°¥¹¥Ð€ôíô¤€ôøì(€€€¥˜€¡MÑÉ¥¹œ¡¥¹ÁÕÐ¤€ôôô•¹Ø¹5%1}A%}UI0¤ì(€€€€€Í•¹Ñ5…¥°¹ÁÕÍ ¡)M=8¹Á…ÉÍ”¡MÑÉ¥¹œ¡¥¹¥Ð¹‰½‘ä¤¤¤(€€€€€É•ÑÕÉ¸¹•ÜI•ÍÁ½¹Í” íôœ°ìÍÑ…ÑÕÌè€ÈÀÀ°¡•…‘•ÉÌèì€½¹Ñ•¹ÐµÑåÁ”œè€…ÁÁ±¥…Ñ¥½¸½©Í½¸œôô¤(€€€ô(€€€É•ÑÕÉ¸É•…±•Ñ ¡¥¹ÁÕÐ°¥¹¥Ð¤(€ô(€Ð¹…™Ñ•È  ¤€ôøì±½‰…±Q¡¥Ì¹™•Ñ €ôÉ•…±•Ñ ô¤((€…Íå¹Œ™Õ¹Ñ¥½¸É•ÅÕ•ÍÐ¡Á…Ñ °ìµ•Ñ¡½€ô€Pœ°‰½‘ä°½½­¥”ô€ôíô¤ì(€€€½¹ÍÐ¡•…‘•ÉÌ€ô¹•Ü!•…‘•ÉÌ¡ì½É¥¥¸è•¹Ø¹AA}=I%%8ô¤(€€€¥˜€¡‰½‘ä€„ôôÕ¹‘•™¥¹•¤¡•…‘•ÉÌ¹Í•Ð ½¹Ñ•¹ÐµÑåÁ”œ°€…ÁÁ±¥…Ñ¥½¸½©Í½¸œ¤(€€€¥˜€¡½½­¥”¤¡•…‘•ÉÌ¹Í•Ð ½½­¥”œ°½½­¥”¤(€€€½¹ÍÐÉ•ÍÁ½¹Í”€ô…Ý…¥ÐÝ½É­•È¹™•Ñ ¡¹•ÜI•ÅÕ•ÍÐ¡¡ÑÑÁÌè¼½…Á¤¹¹•áÕÌ¹Ñ•ÍÐ‘íÁ…Ñ¡õ€°ì(€€€€€µ•Ñ¡½°(€€€€€¡•…‘•ÉÌ°(€€€€€‰½‘äè‰½‘ä€ôôôÕ¹‘•™¥¹•€üÕ¹‘•™¥¹•€è)M=8¹ÍÑÉ¥¹¥™ä¡‰½‘ä¤°(€€€ô¤°•¹Ø¤(€€€É•ÑÕÉ¸ìÉ•ÍÁ½¹Í”°‘…Ñ„è…Ý…¥ÐÉ•ÍÁ½¹Í”¹©Í½¸ ¤°Í•Ñ½½­¥”èÉ•ÍÁ½¹Í”¹¡•…‘•ÉÌ¹•Ð Í•Ðµ½½­¥”œ¤ô(€ô((€…Íå¹Œ™Õ¹Ñ¥½¸Í¥¹%¸¡•µ…¥°¤ì(€€€½¹ÍÐ‰•™½É”€ôÍ•¹Ñ5…¥°¹±•¹Ñ (€€€½¹ÍÐÉ•ÅÕ•ÍÑ•€ô…Ý…¥ÐÉ•ÅÕ•ÍÐ œ½ØÄ½…ÕÑ ½É•ÅÕ•ÍÐµ±¥¹¬œ°ìµ•Ñ¡½è€A=MPœ°‰½‘äèì•µ…¥°ôô¤(€€€…ÍÍ•ÉÐ¹•ÅÕ…°¡É•ÅÕ•ÍÑ•¹É•ÍÁ½¹Í”¹ÍÑ…ÑÕÌ°€ÈÀÈ¤(€€€½¹ÍÐµ…¥5…¥°€ôÍ•¹Ñ5…¥±m‰•™½É•t(€€€…ÍÍ•ÉÐ¹½¬¡µ…¥5…¥°°€…ÕÑ •µ…¥°‘•±¥Ù•É•Ñ¡É½Õ Ñ¡”¥Í½±…Ñ•µ…¥°ÍÑÕˆœ¤(€€€½¹ÍÐÙ•É¥™åUÉ°€ô¹•ÜUI0¡µ…¥5…¥°¹Ñ•áÐ¹µ…Ñ  ½¡ÑÑÁÌép½p½myqÍt¬¼¤ü¹lÁt¤(€€€½¹ÍÐÙ•É¥™¥•€ô…Ý…¥ÐÉ•ÅÕ•ÍÐ œ½ØÄ½…ÕÑ ½Ù•É¥™äœ°ìµ•Ñ¡½è€A=MPœ°‰½‘äèìÑ½­•¸èÙ•É¥™åUÉ°¹Í•…É¡A…É…µÌ¹•Ð Ñ½­•¸œ¤ôô¤(€€€…ÍÍ•ÉÐ¹•ÅÕ…°¡Ù•É¥™¥•¹É•ÍÁ½¹Í”¹ÍÑ…ÑÕÌ°€ÈÀÀ¤(€€€…ÍÍ•ÉÐ¹½¬¡Ù•É¥™¥•¹Í•Ñ½½­¥”ü¹¥¹±Õ‘•Ì !ÑÑÁ=¹±äœ¤¤(€€€É•ÑÕÉ¸Ù•É¥™¥•¹Í•Ñ½½­¥”¹ÍÁ±¥Ð œìœ°€Ä¥lÁt(€ô((€½¹ÍÐ…±¥”€ô…Ý…¥ÐÍ¥¹%¸ …±¥•¹•áÕÌ¹Ñ•ÍÐœ¤(€½¹ÍÐ‰½ˆ€ô…Ý…¥ÐÍ¥¹%¸ ‰½‰¹•áÕÌ¹Ñ•ÍÐœ¤(€½¹ÍÐÕÁ±½…‘	½‘ä€ô¹•Ü½Éµ…Ñ„ ¤(€ÕÁ±½…‘	½‘ä¹Í•Ð ­¥¹œ°€…Ù…Ñ…Èœ¤(€ÕÁ±½…‘	½‘ä¹Í•Ð ™¥±”œ°¹•Ü¥±”¡m¹•ÜU¥¹ÐáÉÉ…ä¡lÁá™˜°€Ááà°€Áá™™t¥t°€…Ù…Ñ…È¹©Áœœ°ìÑåÁ”è€¥µ…”½©Á•œœô¤¤(€½¹ÍÐ‰±½­•‘UÁ±½…€ô…Ý…¥ÐÝ½É­•È¹™•Ñ ¡¹•ÜI•ÅÕ•ÍÐ ¡ÑÑÁÌè¼½…Á¤¹¹•áÕÌ¹Ñ•ÍÐ½ØÄ½ÕÁ±½…‘Ìœ°ì(€€€µ•Ñ¡½è€A=MPœ°¡•…‘•ÉÌèì½É¥¥¸è•¹Ø¹AA}=I%%8°½½­¥”è…±¥”ô°‰½‘äèÕÁ±½…‘	½‘ä°(€ô¤°•¹Ø¤(€…ÍÍ•ÉÐ¹•ÅÕ…°¡‰±½­•‘UÁ±½…¹ÍÑ…ÑÕÌ°€ÔÀÌ¤(€…ÍÍ•ÉÐ¹•ÅÕ…° ¡…Ý…¥Ð‰±½­•‘UÁ±½…¹©Í½¸ ¤¤¹•ÉÉ½È¹½‘”°€ÕÁ±½…‘Í}‘¥Í…‰±•œ¤(€…ÍÍ•ÉÐ¹•ÅÕ…°¡½‰©•ÑÌ¹Í¥é”°€À°€ÍÑ…¥¹œÉ•©•ÑÌÕÁ±½…‰•™½É”ÝÉ¥Ñ¥¹œÑ¼HÈœ¤(€½¹ÍÐÕÁ±½…‘	¥¹‘¥¹œ€ô•¹Ø¹UA1=L(€‘•±•Ñ”•¹Ø¹UA1=L(€½¹ÍÐ‰±½­•‘]¥Ñ¡½ÕÑHÈ€ô…Ý…¥ÐÝ½É­•È¹™•Ñ ¡¹•ÜI•ÅÕ•ÍÐ ¡ÑÑÁÌè¼½…Á¤¹¹•áÕÌ¹Ñ•ÍÐ½ØÄ½ÕÁ±½…‘Ìœ°ì(€€€µ•Ñ¡½è€A=MPœ°¡•…‘•ÉÌèì½É¥¥¸è•¹Ø¹AA}=I%%8°½½­¥”è…±¥”ô°‰½‘äèÕÁ±½…‘	½‘ä°(€ô¤°•¹Ø¤(€…ÍÍ•ÉÐ¹•ÅÕ…°¡‰±½­•‘]¥Ñ¡½ÕÑHÈ¹ÍÑ…ÑÕÌ°€ÔÀÌ¤(€•¹Ø¹UA1=L€ôÕÁ±½…‘	¥¹‘¥¹œ(€½¹ÍÐ…±¥•AÉ½™¥±”€ô…Ý…¥ÐÉ•ÅÕ•ÍÐ œ½ØÄ½ÁÉ½™¥±”œ°ìµ•Ñ¡½è€AQ œ°½½­¥”è…±¥”°‰½‘äèì‘¥ÍÁ±…å}¹…µ”è€±¥”œ°ÕÍ•É¹…µ”è€…±¥”œôô¤(€½¹ÍÐ‰½‰AÉ½™¥±”€ô…Ý…¥ÐÉ•ÅÕ•ÍÐ œ½ØÄ½ÁÉ½™¥±”œ°ìµ•Ñ¡½è€AQ œ°½½­¥”è‰½ˆ°‰½‘äèì‘¥ÍÁ±…å}¹…µ”è€	½ˆœ°ÕÍ•É¹…µ”è€‰½ˆœôô¤(€…ÍÍ•ÉÐ¹•ÅÕ…°¡…±¥•AÉ½™¥±”¹É•ÍÁ½¹Í”¹ÍÑ…ÑÕÌ°€ÈÀÀ¤(€…ÍÍ•ÉÐ¹•ÅÕ…°¡‰½‰AÉ½™¥±”¹É•ÍÁ½¹Í”¹ÍÑ…ÑÕÌ°€ÈÀÀ¤((€½¹ÍÐÍ½±½¥É±”€ô…Ý…¥ÐÉ•ÅÕ•ÍÐ œ½ØÄ½¥É±•Ìœ³_}ÚÚ$z{-®éÜj×sponse.status, 200)
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
+import worker from '../src/index.ts'
+
+function localD1(database) {
+  const wrap = (sql, values = []) => ({
+    bind(...nextValues) { return wrap(sql, nextValues) },
+    async first(column) {
+      const row = database.prepare(sql).get(...values)
+      return column ? row?.[column] ?? null : row ?? null
+    },
+    async all() { return { results: database.prepare(sql).all(...values) } },
+    async run() {
+      const result = database.prepare(sql).run(...values)
+      return { success: true, meta: { changes: Number(result.changes), last_row_id: Number(result.lastInsertRowid) } }
+    },
+  })
+  return {
+    prepare(sql) { return wrap(sql) },
+    async batch(statements) {
+      database.exec('BEGIN')
+      try {
+        const results = []
+        for (const statement of statements) results.push(await statement.run())
+        database.exec('COMMIT')
+        return results
+      } catch (error) {
+        database.exec('ROLLBACK')
+        throw error
+      }
+    },
+  }
+}
+
+function testEnvironment() {
+  const sqlite = new DatabaseSync(':memory:')
+  sqlite.exec('PRAGMA foreign_keys = ON')
+  for (const file of ['0001_initial.sql', '0002_social_live.sql', '0003_golden_plan_idempotency.sql', '0004_circle_timezone_overnight.sql', '0005_availability_submission_status.sql', '0006_live_location_consent.sql']) {
+    sqlite.exec(readFileSync(new URL(`../migrations/${file}`, import.meta.url), 'utf8'))
+  }
+  const room = { idFromName: (name) => name, get: () => ({ fetch: async () => new Response(null, { status: 204 }) }) }
+  const objects = new Map()
+  return {
+    sqlite,
+    objects,
+    env: {
+      DB: localD1(sqlite),
+      UPLOADS: {
+        async put(key, body, options) { objects.set(key, { body: await new Response(body).arrayBuffer(), options }) },
+        async get(key) {
+          const item = objects.get(key)
+          return item ? { body: item.body, httpMetadata: item.options?.httpMetadata } : null
+        },
+        async delete(key) { objects.delete(key) },
+      },
+      CIRCLE_ROOM: room,
+      LIVE_EVENT_ROOM: room,
+      APP_ORIGIN: 'https://app.nexus.test',
+      PUBLIC_APP_URL: 'https://app.nexus.test',
+      AUTH_MODE: 'development',
+      ALLOW_DEV_AUTH: 'false',
+      ALLOW_UPLOADS: 'false',
+      EMAIL_FROM: 'Nexus <hello@nexus.test>',
+      EMAIL_API_URL: 'https://mailer.nexus.test/send',
+      EMAIL_API_TOKEN: 'test-only-token',
+    },
+  }
+}
+
+test('Circle timezone and overnight migration preserves existing availability', () => {
+  const database = new DatabaseSync(':memory:')
+  database.exec('PRAGMA foreign_keys = ON')
+  for (const file of ['0001_initial.sql', '0002_social_live.sql', '0003_golden_plan_idempotency.sql']) {
+    database.exec(readFileSync(new URL(`../migrations/${file}`, import.meta.url), 'utf8'))
+  }
+  database.prepare("INSERT INTO users(id,email,email_verified_at) VALUES('u1','u1@nexus.test','2026-01-01T00:00:00Z')").run()
+  database.prepare("INSERT INTO circles(id,name,created_by) VALUES('c1','Existing','u1')").run()
+  database.prepare("INSERT INTO circle_members(circle_id,user_id,role) VALUES('c1','u1','owner')").run()
+  database.prepare("INSERT INTO availability(id,circle_id,user_id,day_of_week,start_time,end_time) VALUES('a1','c1','u1',1,'18:00','22:00')").run()
+  database.exec(readFileSync(new URL('../migrations/0004_circle_timezone_overnight.sql', import.meta.url), 'utf8'))
+  database.exec(readFileSync(new URL('../migrations/0005_availability_submission_status.sql', import.meta.url), 'utf8'))
+  database.exec(readFileSync(new URL('../migrations/0006_live_location_consent.sql', import.meta.url), 'utf8'))
+  assert.equal(database.prepare("SELECT timezone FROM circles WHERE id='c1'").get().timezone, 'Europe/London')
+  assert.equal(database.prepare("SELECT end_day_offset FROM availability WHERE id='a1'").get().end_day_offset, 0)
+  database.prepare("INSERT INTO availability(id,circle_id,user_id,day_of_week,start_time,end_time,end_day_offset) VALUES('a2','c1','u1',1,'22:00','01:00',1)").run()
+  assert.equal(database.prepare('PRAGMA foreign_key_check').all().length, 0)
+  database.close()
+})
+
+test('authenticated Circle planning journey uses saved availability and enforces membership', async (t) => {
+  const { env, sqlite, objects } = testEnvironment()
+  t.after(() => sqlite.close())
+  const realFetch = globalThis.fetch
+  const sentMail = []
+  globalThis.fetch = async (input, init = {}) => {
+    if (String(input) === env.EMAIL_API_URL) {
+      sentMail.push(JSON.parse(String(init.body)))
+      return new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } })
+    }
+    return realFetch(input, init)
+  }
+  t.after(() => { globalThis.fetch = realFetch })
+
+  async function request(path, { method = 'GET', body, cookie } = {}) {
+    const headers = new Headers({ origin: env.APP_ORIGIN })
+    if (body !== undefined) headers.set('content-type', 'application/json')
+    if (cookie) headers.set('cookie', cookie)
+    const response = await worker.fetch(new Request(`https://api.nexus.test${path}`, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    }), env)
+    return { response, data: await response.json(), setCookie: response.headers.get('set-cookie') }
+  }
+
+  async function signIn(email) {
+    const before = sentMail.length
+    const requested = await request('/v1/auth/request-link', { method: 'POST', body: { email } })
+    assert.equal(requested.response.status, 202)
+    const magicMail = sentMail[before]
+    assert.ok(magicMail, 'auth email delivered through the isolated mail stub')
+    const verifyUrl = new URL(magicMail.text.match(/https:\/\/[^\s]+/)?.[0])
+    const verified = await request('/v1/auth/verify', { method: 'POST', body: { token: verifyUrl.searchParams.get('token') } })
+    assert.equal(verified.response.status, 200)
+    assert.ok(verified.setCookie?.includes('HttpOnly'))
+    return verified.setCookie.split(';', 1)[0]
+  }
+
+  const alice = await signIn('alice@nexus.test')
+  const bob = await signIn('bob@nexus.test')
+  const uploadBody = new FormData()
+  uploadBody.set('kind', 'avatar')
+  uploadBody.set('file', new File([new Uint8Array([0xff, 0xd8, 0xff])], 'avatar.jpg', { type: 'image/jpeg' }))
+  const blockedUpload = await worker.fetch(new Request('https://api.nexus.test/v1/uploads', {
+    method: 'POST', headers: { origin: env.APP_ORIGIN, cookie: alice }, body: uploadBody,
+  }), env)
+  assert.equal(blockedUpload.status, 503)
+  assert.equal((await blockedUpload.json()).error.code, 'uploads_disabled')
+  assert.equal(objects.size, 0, 'staging rejects upload before writing to R2')
+  const uploadBinding = env.UPLOADS
+  delete env.UPLOADS
+  const blockedWithoutR2 = await worker.fetch(new Request('https://api.nexus.test/v1/uploads', {
+    method: 'POST', headers: { origin: env.APP_ORIGIN, cookie: alice }, body: uploadBody,
+  }), env)
+  assert.equal(blockedWithoutR2.status, 503)
+  env.UPLOADS = uploadBinding
+  const aliceProfile = await request('/v1/profile', { method: 'PATCH', cookie: alice, body: { display_name: 'Alice', username: 'alice' } })
+  const bobProfile = await request('/v1/profile', { method: 'PATCH', cookie: bob, body: { display_name: 'Bob', username: 'bob' } })
+  assert.equal(aliceProfile.response.status, 200)
+  assert.equal(bobProfile.response.status, 200)
+
+  const soloCircle = await request('/v1/circles', { method: 'POST', cookie: alice, body: { name: 'Personal planning', emoji: 'ðŸ§¡', timezone: 'America/Los_Angeles' } })
+  assert.equal(soloCircle.response.status, 201)
+  assert.equal(soloCircle.data.circle.timezone, 'America/Los_Angeles')
+  const fetchedSoloCircle = await request(`/v1/circles/${soloCircle.data.circle.id}`, { cookie: alice })
+  assert.equal(fetchedSoloCircle.data.circle.timezone, 'America/Los_Angeles', 'Circle timezone is returned to authorized members')
+  const soloAvailability = await request(`/v1/circles/${soloCircle.data.circle.id}/availability`, {
+    method: 'PUT', cookie: alice,
+    body: { slots: [{ dayOfWeek: 2, startTime: '22:30', endTime: '01:00', endDayOffset: 1 }] },
+  })
+  assert.equal(soloAvailability.response.status, 200)
+  const soloAvailabilityRows = await request(`/v1/circles/${soloCircle.data.circle.id}/availability`, { cookie: alice })
+  assert.equal(soloAvailabilityRows.data.slots[0].end_day_offset, 1, 'overnight offset persists in D1 and reads back')
+  assert.equal(sqlite.prepare('SELECT end_day_offset FROM availability WHERE circle_id=?').get(soloCircle.data.circle.id).end_day_offset, 1)
+  const soloWindow = await request(`/v1/circles/${soloCircle.data.circle.id}/golden-window`, { cookie: alice })
+  assert.equal(soloWindow.response.status, 200)
+  assert.equal(soloWindow.data.windows[0]?.available_member_count, 1, 'single-member Circles can find a personal window')
+  assert.equal(soloWindow.data.windows[0]?.total_member_count, 1)
+  const invalidOvernight = await request(`/v1/circles/${soloCircle.data.circle.id}/availability`, {
+    method: 'PUT', cookie: alice,
+    body: { slots: [{ dayOfWeek: 2, startTime: '18:00', endTime: '20:00', endDayOffset: 1 }] },
+  })
+  assert.equal(invalidOvernight.response.status, 400, 'overnight ranges must actually cross midnight')
+  const clearedSoloAvailability = await request(`/v1/circles/${soloCircle.data.circle.id}/availability`, { method: 'PUT', cookie: alice, body: { slots: [] } })
+  assert.equal(clearedSoloAvailability.response.status, 200)
+  const clearedSnapshot = await request(`/v1/circles/${soloCircle.data.circle.id}/availability`, { cookie: alice })
+  assert.deepEqual(clearedSnapshot.data.slots, [])
+  assert.ok(clearedSnapshot.data.submitted_user_ids.includes(sqlite.prepare('SELECT id FROM users WHERE email=?').get('alice@nexus.test').id), 'a member who saved an empty schedule remains distinct from a non-submitter')
+
+  const created = await request('/v1/circles', { method: 'POST', cookie: alice, body: { name: 'Friday plans', emoji: 'ðŸ§¡' } })
+  assert.equal(created.response.status, 201)
+  const circleId = created.data.circle.id
+
+  const mailCount = sentMail.length
+  const invitation = await request(`/v1/circles/${circleId}/invitations`, { method: 'POST', cookie: alice, body: { email: 'bob@nexus.test' } })
+  assert.equal(invitation.response.status, 201)
+  const invitationMail = sentMail[mailCount]
+  const inviteToken = invitationMail.text.match(/https:\/\/[^\s]+/)?.[0].split('/').at(-1)
+  assert.ok(inviteToken)
+  assert.equal((await request(`/v1/invitations/preview?token=${encodeURIComponent(inviteToken)}`)).response.status, 200)
+  const joined = await request('/v1/invitations/accept', { method: 'POST', cookie: bob, body: { token: inviteToken } })
+  assert.equal(joined.response.status, 200)
+
+  const day = (new Date().getDay() + 2) % 7
+  for (const [cookie, startTime, endTime] of [[alice, '17:00', '18:00'], [bob, '20:00', '21:00']]) {
+    const saved = await request(`/v1/circles/${circleId}/availability`, {
+      method: 'PUT', cookie,
+      body: { slots: [{ dayOfWeek: day, startTime, endTime }] },
+    })
+    assert.equal(saved.response.status, 200)
+  }
+  const noOverlapWindow = await request(`/v1/circles/${circleId}/golden-window`, { cookie: alice })
+  assert.deepEqual(noOverlapWindow.data.windows, [], 'the API does not invent a compromise time when members are not simultaneously free')
+
+  for (const cookie of [alice, bob]) {
+    const saved = await request(`/v1/circles/${circleId}/availability`, {
+      method: 'PUT', cookie,
+      body: { slots: [{ dayOfWeek: day, startTime: '18:00', endTime: '21:30' }] },
+    })
+    assert.equal(saved.response.status, 200)
+  }
+  const persistedAvailability = await request(`/v1/circles/${circleId}/availability`, { cookie: alice })
+  assert.equal(persistedAvailability.response.status, 200)
+  assert.deepEqual(new Set(persistedAvailability.data.slots.map((slot) => slot.user_id)), new Set([
+    sqlite.prepare('SELECT id FROM users WHERE email=?').get('alice@nexus.test').id,
+    sqlite.prepare('SELECT id FROM users WHERE email=?').get('bob@nexus.test').id,
+  ]), 'availability is read back from the D1-backed store for both Circle members')
+  assert.equal(sqlite.prepare('SELECT count(*) AS count FROM availability WHERE circle_id=?').get(circleId).count, 2)
+
+  // Editing availability replaces only the caller's rows and is immediately
+  // visible to the server-side calculation without changing another member.
+  const aliceId = sqlite.prepare('SELECT id FROM users WHERE email=?').get('alice@nexus.test').id
+  const editedAliceAvailability = await request(`/v1/circles/${circleId}/availability`, {
+    method: 'PUT', cookie: alice,
+    body: { slots: [{ dayOfWeek: day, startTime: '19:00', endTime: '21:30' }, { dayOfWeek: day, startTime: '22:00', endTime: '23:00' }] },
+  })
+  assert.equal(editedAliceAvailability.response.status, 200)
+  const editedRows = await request(`/v1/circles/${circleId}/availability`, { cookie: alice })
+  assert.deepEqual(editedRows.data.slots.filter((slot) => slot.user_id === aliceId).map((slot) => [slot.start_time, slot.end_time]), [
+    ['19:00', '21:30'], ['22:00', '23:00'],
+  ])
+  assert.equal(editedRows.data.slots.filter((slot) => slot.user_id !== aliceId).length, 1, 'editing Alice does not overwrite Bob')
+  const windowResult = await request(`/v1/circles/${circleId}/golden-window`, { cookie: alice })
+  assert.equal(windowResult.response.status, 200)
   assert.equal(windowResult.data.source, 'member-submitted availability')
   const best = windowResult.data.windows[0]
   assert.ok(best)
