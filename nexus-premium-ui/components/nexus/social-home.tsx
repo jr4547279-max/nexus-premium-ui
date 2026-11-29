@@ -104,7 +104,7 @@ export function SocialHome({ onGroupClick, onNavigate, onCreateGroup }: SocialHo
       <main className="mx-auto max-w-md px-4 py-4 space-y-5">
         {/* Social greeting */}
         <section className="eclipse-home-greeting">
-          <EclipseOrb compact className="eclipse-orb-home" />
+          <EclipseOrb compact interactive={false} className="eclipse-orb-home" />
           <p className="text-xs uppercase tracking-[0.22em] text-primary/80">Your social layer</p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight">What's happening, {displayName}?</h1>
           <p className="mt-1 text-sm text-muted-foreground">See what your people are doing, then make a plan without the organising headache.</p>
