@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import { toast } from 'sonner'
+import { Radio } from 'lucide-react'
 import { useAuth } from '@/lib/auth-context'
 import { CANONICAL_SITE_URL } from '@/lib/auth-context'
 import { LandingPage } from './landing-page'
@@ -20,8 +21,16 @@ import { GoldenRing } from './golden-ring'
 import { CreateGroupModal } from './create-group-modal'
 import { joinGroupByInvite } from '@/lib/group-service'
 import { DevTestPanel } from './dev-test-panel'
+import { EXPERIMENTAL_FEATURES } from '@/lib/experimental-features'
 
 const PENDING_INVITE_KEY = 'nexus.pendingInviteCode'
+const LiveEventScreen = lazy(() =>
+  import('./experimental/live-event-screen').then((module) => ({ default: module.LiveEventScreen })),
+)
+
+function isUuid(value: string): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
+}
 
 type Screen =
   | 'resolving'
@@ -37,6 +46,7 @@ type Screen =
   | 'profile'
   | 'social'
   | 'run-tracker'
+  | 'live-event'
   | 'dev-test'
 
 export function NexusApp() {
@@ -83,7 +93,11 @@ export function NexusApp() {
     let pending: string | null = null
     try { pending = localStorage.getItem(PENDING_INVITE_KEY) } catch { return }
     if (!pending) return
-    try { localStorage.removeItem(PENDING_INVITE_KEY) } catch {}
+    try {
+      localStorage.removeItem(PENDING_INVITE_KEY)
+    } catch {
+      // The invite is already read; private browsing may reject storage cleanup.
+    }
     joinGroupByInvite(pending).then(({ groupId, errorMessage }) => {
       if (groupId) {
         toast.success('Joined group')
@@ -173,7 +187,23 @@ export function NexusApp() {
       )
       break
     case 'group-detail':
-      screenContent = <GroupDetail groupId={selectedGroupId} onBack={() => setCurrentScreen(prevGroupScreen)} onViewGoldenWindow={() => setCurrentScreen('golden-window')} onNavigate={handleNavigate} onGroupDeleted={() => { setGroupsVersion((v) => v + 1); setCurrentScreen(prevGroupScreen) }} onStartRun={(plan) => { setActiveRunPlan(plan); setCurrentScreen('run-tracker') }} />
+      screenContent = (
+        <div className="relative min-h-screen">
+          <GroupDetail groupId={selectedGroupId} onBack={() => setCurrentScreen(prevGroupScreen)} onViewGoldenWindow={() => setCurrentScreen('golden-window')} onNavigate={handleNavigate} onGroupDeleted={() => { setGroupsVersion((v) => v + 1); setCurrentScreen(prevGroupScreen) }} onStartRun={(plan) => { setActiveRunPlan(plan); setCurrentScreen('run-tracker') }} />
+          {EXPERIMENTAL_FEATURES.liveLocation && isUuid(selectedGroupId) && (
+            <button type="button" onClick={() => setCurrentScreen('live-event')} aria-label="Open live meetup" className="fixed bottom-24 right-4 z-30 flex items-center gap-2 rounded-full border border-primary/30 bg-background/95 px-4 py-3 text-sm font-semibold text-primary shadow-[0_0_28px_rgba(201,160,48,0.18)] backdrop-blur-xl transition active:scale-95">
+              <Radio className="h-4 w-4" />Live meetup
+            </button>
+          )}
+        </div>
+      )
+      break
+    case 'live-event':
+      screenContent = EXPERIMENTAL_FEATURES.liveLocation && isUuid(selectedGroupId) ? (
+        <Suspense fallback={<div className="min-h-screen bg-background" aria-label="Loading live meetup" />}>
+          <LiveEventScreen groupId={selectedGroupId} onBack={() => setCurrentScreen('group-detail')} />
+        </Suspense>
+      ) : null
       break
     case 'run-tracker':
       screenContent = activeRunPlan ? <RunTracker plan={activeRunPlan} onBack={() => setCurrentScreen('group-detail')} /> : null

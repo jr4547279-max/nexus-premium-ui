@@ -90,7 +90,7 @@ jobs:
 
   deploy:
     name: Deploy isolated Nexus staging
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/cloudflare-recovery-2026-11' && inputs.operation == 'deploy' && needs.cloudflare-preflight.outputs.ready == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/nexus-foundation' && inputs.operation == 'deploy' && needs.cloudflare-preflight.outputs.ready == 'true' }}
     needs: [validate, cloudflare-preflight]
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -457,7 +457,7 @@ export function suggestWeatherAlternatives(
     return {
       shouldSuggest: true,
       headline: 'Outdoor plans, but rain is forecast',
-      body: `${rainStr} around your Golden Window. We\'ve found great indoor activity venues and bars as an alternative.`,
+      body: `${rainStr} around your Golden Window. We've found great indoor activity venues and bars as an alternative.`,
       alternativeVibe: 'activity',
     }
   }

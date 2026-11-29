@@ -85,6 +85,7 @@ export function createSingleVenuePlanner(config: SingleVenuePlannerConfig): Plan
         const message = error instanceof Error ? error.message : 'Venue search failed.'
         throw new Error(
           `Nexus could not reach the real venue service for ${activityLabel.toLowerCase()}. ${message}`,
+          { cause: error },
         )
       }
 

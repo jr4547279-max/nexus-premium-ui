@@ -23,15 +23,12 @@ import { WorldScreen } from '@/components/nexus/world-screen'
 type DevScreen = 'onboarding' | 'home' | 'groups' | 'group-detail' | 'activity' | 'profile' | 'world'
 
 export default function DevLoginPage() {
-  if (process.env.NODE_ENV !== 'development') {
-    return <main className="min-h-screen bg-background px-6 grid place-items-center text-center"><div><h1 className="text-lg font-medium">Developer preview unavailable</h1><p className="mt-2 text-sm text-muted-foreground">Use the secure Nexus sign-in page to continue.</p></div></main>
-  }
-
   // Start with a stable server value ('onboarding') to avoid SSR/client mismatch,
   // then read the ?screen= query param client-side in a useEffect.
   const [screen, setScreen] = useState<DevScreen>('onboarding')
 
   useEffect(() => {
+    if (process.env.NODE_ENV !== 'development') return
     const q = new URLSearchParams(window.location.search).get('screen')
     if (q && ['home', 'groups', 'activity', 'profile', 'world'].includes(q)) {
       setScreen(q as DevScreen)
@@ -39,6 +36,10 @@ export default function DevLoginPage() {
   }, [])
   const [selectedGroupId, setSelectedGroupId] = useState('1')
   const [prevScreen, setPrevScreen] = useState<DevScreen>('home')
+
+  if (process.env.NODE_ENV !== 'development') {
+    return <main className="min-h-screen bg-background px-6 grid place-items-center text-center"><div><h1 className="text-lg font-medium">Developer preview unavailable</h1><p className="mt-2 text-sm text-muted-foreground">Use the secure Nexus sign-in page to continue.</p></div></main>
+  }
 
   const navigate = (s: string) => setScreen(s as DevScreen)
 
