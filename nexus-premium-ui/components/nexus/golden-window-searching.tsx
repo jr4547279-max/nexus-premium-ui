@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { OrbitalBackground } from './golden-ring'
 import { NexusLogoAnimated } from './nexus-logo'
+import { EclipseOrb } from './eclipse-orb'
 import { cn } from '@/lib/utils'
 
 /**
@@ -75,11 +76,12 @@ export function GoldenWindowSearching({ durationMs = 3000, exiting = false }: Pr
       role="status"
     >
       <OrbitalBackground className="min-h-screen w-full flex flex-col items-center justify-center px-6">
+        <EclipseOrb compact interactive={false} className="eclipse-orb-searching" />
         {/* Deeper ambient glow layered behind the orb. Two soft spots that
             pulse on the same 6 s cadence as the float — keeps motion calm. */}
         <div
           className={cn(
-            'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none',
+            'absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 pointer-events-none',
             'h-[640px] w-[640px] rounded-full blur-3xl',
             'bg-gradient-to-br from-orange-500/20 via-red-500/10 to-orange-600/15',
             'animate-glow-pulse',
@@ -91,7 +93,7 @@ export function GoldenWindowSearching({ durationMs = 3000, exiting = false }: Pr
         {/* The orb itself — larger than before. Floats gently. */}
         <div
           className={cn(
-            'float relative transition-transform duration-[1200ms] ease-out',
+            'float relative z-10 transition-transform duration-[1200ms] ease-out',
             isFinalPhrase ? 'scale-105' : 'scale-100',
           )}
         >
