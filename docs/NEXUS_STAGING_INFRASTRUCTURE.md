@@ -1,6 +1,6 @@
 # Nexus staging infrastructure register
 
-**Status: database provisioned; API Worker and foundation frontend deployment are blocked on GitHub deployment credentials and email setup.**
+**Status: database provisioned; read-only preflight passed build/package checks and stopped at the Cloudflare deployment credential gate. No deployment was attempted.**
 
 Last checked: 2026-11-29. This register excludes secret values. Cloudflare identity and resources were checked with the connected API; Free-plan status is based on the owner’s direct dashboard observation because this API connection lacks billing read access.
 
@@ -19,18 +19,18 @@ Last checked: 2026-11-29. This register excludes secret values. Cloudflare ident
 | D1 schema | Six migrations, 27 application tables | Verified by read-only SQL inspection; SQLite lists 30 tables including Cloudflare/internal metadata; no application data inserted |
 | Durable Objects | `CircleRoom` SQLite class | Not yet provisioned; created by API Worker deployment migration |
 | GitHub source | `jr4547279-max/nexus-premium-ui`, `feature/nexus-foundation` | Branch is the manual staging target; deployment workflow is workflow-dispatch only |
-| Intended commit | Updated staging-account config and register | Must record exact SHA after the changes are committed/pushed |
+| Source commit checked by preflight | `2b028534811aee14573efd19525c8d128fc3bb35` | GitHub Actions build, tests, dry-runs, and Nexus-only config check passed |
 | Deployed foundation commit | None | Current frontend still has temporary Hello World; API Worker is absent |
 
 ## Environment configuration
 
 The frontend config pins `nexus-web-dev` to the selected account and binds the service name `nexus-api-dev`. API config pins `nexus-api-dev` to the selected account and exact D1 ID above; API direct `workers.dev` exposure and uploads remain disabled. `APP_ORIGIN` and `PUBLIC_APP_URL` use the current preview origin. Experimental live-location stays disabled unless explicitly enabled; new live events require member-level consent and migration clears prior location rows.
 
-Authentication is production-mode email magic-link authentication. The API needs an email-provider send key and sender address as Worker secrets. Neither has been installed. A Nexus-only Resend key and safe sender configuration are mandatory; do not reuse NumerVault credentials. Resend test sender restrictions do not support general two-recipient testing.
+Authentication is production-mode email magic-link authentication. The GitHub preflight confirmed that a Resend key is configured as a repository secret and that `onboarding@resend.dev` is selected in Resend test mode with overages disabled. The key and sender have not been installed on the API Worker because it is not deployed. Resend's test sender is restricted to testing and cannot provide general multi-recipient authentication/invitation delivery.
 
 ## Manual deployment requirements
 
-The GitHub Actions workflow `.github/workflows/nexus-staging.yml` supports only manual `workflow_dispatch` on `feature/nexus-foundation`; default operation is read-only `preflight`. Before dispatching `deploy`, the repository must have a scoped Cloudflare API token and the required Nexus-only Resend secret, sender/configuration variables, Free-plan/usage confirmations, and Worker permission confirmations. The connected GitHub tool cannot inspect or set encrypted secrets, repository variables, or dispatch the workflow, so their state is unknown and deployment is currently blocked.
+The GitHub Actions workflow `.github/workflows/nexus-staging.yml` supports only manual `workflow_dispatch` on `feature/nexus-foundation`; default operation is read-only `preflight`. Run #18 on 2026-11-29 checked commit `2b028534811aee14573efd19525c8d128fc3bb35`: build/tests, both Wrangler dry-runs, and the Nexus-only config check passed. The read-only Cloudflare preflight failed because the GitHub `CLOUDFLARE_API_TOKEN` secret is expired/inactive (Cloudflare returned 401 for Workers, D1, and Durable Objects inventory). It also requires `NEXUS_WORKERS_ADMIN_CONFIRMED=true` because `nexus-api-dev` must be created. The deploy job was skipped. The preflight confirmed the email test configuration and Free-plan/resource-usage confirmations are set. Run details: https://github.com/jr4547279-max/nexus-premium-ui/actions/runs/46219695554.
 
 Once configured, run preflight first. It builds, tests, dry-runs and checks the exact account/resource targets. Then manually dispatch `deploy`; it applies migrations only to this new Nexus database, deploys only `nexus-api-dev` and the existing `nexus-web-dev`, installs only Nexus email secrets, and verifies the public frontend health route. No automated deployment trigger is configured.
 
@@ -44,8 +44,9 @@ The frontend Worker currently has only the owner-reported temporary Hello World 
 
 ## Current blockers
 
-- GitHub’s Nexus-specific Cloudflare token, Resend key, repository/environment variables, and protected-environment state are not visible through the connected GitHub tool.
-- Production-mode authentication cannot send email until a Nexus-only provider key and sender are configured.
+- The GitHub Actions Cloudflare token exists but is expired/inactive; its inventory requests return 401. Replace it with an active token scoped to this account with the permissions needed to read D1/Workers/DO inventory, edit these Workers/database, and create the API Worker.
+- `NEXUS_WORKERS_ADMIN_CONFIRMED` is unset. Set it only after confirming the replacement token has product-level Workers Admin, or create the `nexus-api-dev` placeholder through Cloudflare and then use the workflow's existing Worker-edit confirmation path.
+- Resend test mode is configured, but the `onboarding@resend.dev` sender is restricted to test delivery. It is not suitable for general invitations or authentication to unrelated recipients. The email Worker secrets remain unset until a Worker deploy.
 - The existing frontend Worker still serves temporary Hello World; the API Worker and its SQLite Durable Object class are not deployed.
 - Cloudflare Free status is owner-observed in the dashboard, not independently confirmed through billing API scope.
 
