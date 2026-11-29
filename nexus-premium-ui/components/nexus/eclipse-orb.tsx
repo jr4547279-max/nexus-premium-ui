@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-type OrbProps = { className?: string; compact?: boolean }
+type OrbProps = { className?: string; compact?: boolean; interactive?: boolean }
 
 const vertexSource = `
 attribute vec3 a_position;
@@ -70,7 +70,7 @@ function sphereVertices(latitudeBands: number, longitudeBands: number) {
   return new Float32Array(data)
 }
 
-export function EclipseOrb({ className = '', compact = false }: OrbProps) {
+export function EclipseOrb({ className = '', compact = false, interactive = true }: OrbProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const drag = useRef({ active: false, x: 0, y: 0, rotation: 0, tilt: 0.16 })
   const [available, setAvailable] = useState(true)
@@ -164,7 +164,12 @@ export function EclipseOrb({ className = '', compact = false }: OrbProps) {
   const onPointerUp = () => { drag.current.active = false }
 
   return (
-    <div className={`eclipse-orb ${className}`} aria-label="Interactive 3D Nexus constellation. Drag to rotate." role="img">
+    <div
+      className={`eclipse-orb ${className}`}
+      {...(interactive
+        ? { 'aria-label': 'Interactive 3D Nexus constellation. Drag to rotate.', role: 'img' as const }
+        : { 'aria-hidden': true as const })}
+    >
       <div className="eclipse-orb-halo" />
       <div className="eclipse-orb-core" aria-hidden="true" />
       <div className="eclipse-orb-orbit eclipse-orb-orbit-one" />
@@ -173,10 +178,10 @@ export function EclipseOrb({ className = '', compact = false }: OrbProps) {
         ref={canvasRef}
         className="eclipse-orb-canvas"
         aria-hidden="true"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        onPointerDown={interactive ? onPointerDown : undefined}
+        onPointerMove={interactive ? onPointerMove : undefined}
+        onPointerUp={interactive ? onPointerUp : undefined}
+        onPointerCancel={interactive ? onPointerUp : undefined}
       />}
       <div className="eclipse-orb-node eclipse-orb-node-a" />
       <div className="eclipse-orb-node eclipse-orb-node-b" />
