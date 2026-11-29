@@ -370,6 +370,8 @@ svg {
 .eclipse-orb-index span { margin-left: 12px; color: rgba(255,255,255,.28); }
 .eclipse-orb { position: relative; width: 100%; height: 100%; min-height: inherit; display: grid; place-items: center; isolation: isolate; }
 .eclipse-orb-hero { width: min(100%, 600px); height: 500px; min-height: 0; }
+.eclipse-orb-searching { position: absolute; z-index: 1; top: 47%; left: 50%; width: min(78vw, 520px); height: min(78vw, 520px); min-height: 0; opacity: .34; pointer-events: none; transform: translate(-50%, -56%); }
+.eclipse-orb-searching .eclipse-orb-canvas { pointer-events: none !important; }
 .eclipse-orb-halo { position: absolute; width: 65%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,88,53,.16), rgba(190,54,28,.06) 41%, transparent 72%); filter: blur(14px); }
 .eclipse-orb-core { position: absolute; z-index: 1; width: 36%; aspect-ratio: 1; overflow: hidden; border: 1px solid rgba(255,190,155,.17); border-radius: 50%; background: radial-gradient(circle at 32% 27%, rgba(255,205,163,.88) 0 1%, rgba(255,116,82,.78) 4%, rgba(157,48,30,.82) 19%, rgba(58,27,24,.96) 47%, #090807 76%); box-shadow: inset -22px -14px 36px rgba(0,0,0,.84), inset 7px 5px 17px rgba(255,173,132,.23), 0 0 55px rgba(255,79,49,.19); animation: eclipse-core-float 12s ease-in-out infinite; }
 .eclipse-orb-core::before { position: absolute; inset: -4% 30%; border: 1px solid rgba(255,218,197,.19); border-radius: 50%; box-shadow: 12px 0 0 -1px rgba(255,218,197,.08), -12px 0 0 -1px rgba(255,218,197,.06); content: ''; transform: rotate(23deg); }
