@@ -166,6 +166,7 @@ export function EclipseOrb({ className = '', compact = false }: OrbProps) {
   return (
     <div className={`eclipse-orb ${className}`} aria-label="Interactive 3D Nexus constellation. Drag to rotate." role="img">
       <div className="eclipse-orb-halo" />
+      <div className="eclipse-orb-core" aria-hidden="true" />
       <div className="eclipse-orb-orbit eclipse-orb-orbit-one" />
       <div className="eclipse-orb-orbit eclipse-orb-orbit-two" />
       {available && <canvas
