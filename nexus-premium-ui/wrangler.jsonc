@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nexus-web-dev",
-  "account_id": "e2b44cf8f53c102a3442bd54d8f59f92",
+  "account_id": "df3a08e3d935460d16bd334cc3548b26",
   "workers_dev": true,
   "compatibility_date": "2026-11-14",
   "main": "./cloudflare-entry.ts",

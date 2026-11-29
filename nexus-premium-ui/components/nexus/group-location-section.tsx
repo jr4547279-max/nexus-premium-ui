@@ -2,7 +2,7 @@
 
 // Group Planning Location Section — Nexus Location Intelligence
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { MapPin, ChevronRight, X, Loader2, Trash2, ExternalLink, Route } from 'lucide-react'
 import { GlassCard } from './glass-card'
 import { LocationPicker, type LocationResult } from './location-picker'
@@ -68,7 +68,7 @@ function SavedVenuesSection({ groupId }: { groupId: string }) {
   const [loading, setLoading] = useState(true)
   const [removingId, setRemovingId] = useState<string | null>(null)
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true)
     const [savedVenues, group] = await Promise.all([
       listGroupSavedVenues(groupId),
@@ -77,9 +77,9 @@ function SavedVenuesSection({ groupId }: { groupId: string }) {
     setVenues(savedVenues)
     setActivityId(group?.activity_id ?? null)
     setLoading(false)
-  }
+  }, [groupId])
 
-  useEffect(() => { void load() }, [groupId])
+  useEffect(() => { void load() }, [load])
 
   const remove = async (id: string) => {
     setRemovingId(id)

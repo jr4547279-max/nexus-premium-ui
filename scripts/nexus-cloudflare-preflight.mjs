@@ -1,5 +1,7 @@
 const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
 if (!accountId || !/^[0-9a-f]{32}$/i.test(accountId)) throw new Error('Missing or invalid CLOUDFLARE_ACCOUNT_ID repository variable.');
+const expectedAccountId = 'df3a08e3d935460d16bd334cc3548b26';
+if (accountId.toLowerCase() !== expectedAccountId) throw new Error('CLOUDFLARE_ACCOUNT_ID does not match the owner-selected Nexus staging account.');
 const token = process.env.CLOUDFLARE_API_TOKEN;
 const missing = [];
 
