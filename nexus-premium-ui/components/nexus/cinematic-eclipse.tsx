@@ -75,9 +75,9 @@ void main() {
     float surface = noise(n * 22.0) * 0.55 + noise(n * 57.0) * 0.3 + noise(n * 113.0) * 0.15;
     vec3 lightDirection = normalize(vec3(-0.72, 0.26, 0.64));
     float reflectedLight = pow(max(dot(n, lightDirection), 0.0), 1.35);
-    vec3 body = vec3(0.010, 0.012, 0.015) + vec3(0.008, 0.009, 0.011) * surface;
-    body += vec3(0.016, 0.011, 0.009) * reflectedLight;
-    body += vec3(0.026, 0.008, 0.0035) * limb * (0.34 + 0.66 * warmth);
+    vec3 body = vec3(0.016, 0.018, 0.022) + vec3(0.015, 0.016, 0.019) * surface;
+    body += vec3(0.036, 0.032, 0.028) * reflectedLight;
+    body += vec3(0.032, 0.010, 0.0045) * limb * (0.34 + 0.66 * warmth);
     body += vec3(0.004, 0.008, 0.013) * limb * (1.0 - warmth) * 0.72;
     color = body;
     bodyAlpha = 1.0;
