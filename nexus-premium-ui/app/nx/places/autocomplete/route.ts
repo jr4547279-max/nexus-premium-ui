@@ -23,6 +23,7 @@
  */
 
 import { NextResponse } from 'next/server'
+import { GB_PLACE_ATTRIBUTION, isGbPlaceName, mayRetryGbPlaceInBrowser, requestGbPlaceSuggestions } from '@/lib/gb-place-search'
 import { mayRetryPhotonInBrowser, requestPhotonSuggestions, type PhotonSuggestion } from '@/lib/photon-search'
 
 export const runtime = 'nodejs'
@@ -31,6 +32,7 @@ export const dynamic = 'force-dynamic'
 const PLACES_BASE = 'https://places.googleapis.com/v1'
 const apiKey = process.env.GOOGLE_PLACES_API_KEY ?? ''
 const geocoder = (process.env.NEXUS_GEOCODER_PROVIDER ?? 'photon').toLowerCase()
+const gbPlaceCache = new Map<string, { expiresAt: number; suggestions: PhotonSuggestion[] }>()
 const photonCache = new Map<string, { expiresAt: number; suggestions: PhotonSuggestion[] }>()
 
 async function photonSuggestions(q: string, bias?: { lat: number; lng: number }) {
@@ -174,11 +176,30 @@ export async function GET(req: Request) {
       return NextResponse.json({ suggestions, attribution: '© OpenStreetMap contributors', provider: 'Photon' }, { headers: { 'Cache-Control': 'private, max-age=300' } })
     } catch (error) {
       console.warn('[autocomplete] Photon request failed', error instanceof Error ? error.message : 'Unknown error')
+      let canUseGbClientFallback = false
+      if (isGbPlaceName(q)) {
+        try {
+          const key = q.trim().toLowerCase()
+          const cached = gbPlaceCache.get(key)
+          const suggestions = cached && cached.expiresAt > Date.now()
+            ? cached.suggestions
+            : await requestGbPlaceSuggestions(q)
+          if (gbPlaceCache.size >= 256) gbPlaceCache.delete(gbPlaceCache.keys().next().value!)
+          gbPlaceCache.set(key, { suggestions, expiresAt: Date.now() + 10 * 60_000 })
+          if (suggestions.length) return NextResponse.json({
+            suggestions, attribution: GB_PLACE_ATTRIBUTION, provider: 'Postcodes.io',
+          }, { headers: { 'Cache-Control': 'private, max-age=300' } })
+        } catch (fallbackError) {
+          canUseGbClientFallback = mayRetryGbPlaceInBrowser(fallbackError)
+          console.warn('[autocomplete] Postcodes.io request failed', fallbackError instanceof Error ? fallbackError.message : 'Unknown error')
+        }
+      }
       return NextResponse.json({
         suggestions: [],
         error: { kind: 'api_error', message: 'Location search is temporarily unavailable. Try dropping a pin on the map.' },
         provider: 'Photon',
         canUseClientFallback: mayRetryPhotonInBrowser(error),
+        canUseGbClientFallback,
         attribution: '© OpenStreetMap contributors',
       }, { status: 502, headers: { 'Cache-Control': 'no-store' } })
     }

@@ -30,6 +30,7 @@ import { toast } from 'sonner'
 import { updateUserLocation, extractCity } from '@/lib/profile-service'
 import { useAuth } from '@/lib/auth-context'
 import { requestPhotonBrowserFallback } from '@/lib/photon-search'
+import { GB_PLACE_ATTRIBUTION, requestGbPlaceSuggestions } from '@/lib/gb-place-search'
 
 // Dynamically imported so Leaflet (which uses window/document) never runs SSR
 const MapPicker = dynamic(() => import('./map-picker'), {
@@ -178,18 +179,6 @@ export function LocationPicker({
 
   // ── Search tab ──────────────────────────────────────────────────────────────
 
-  // Silently request device GPS when search tab is opened so autocomplete can
-  // bias results toward the user's actual location without requiring them to
-  // explicitly use the GPS tab first.
-  const handleSearchTabActivated = useCallback(() => {
-    if (gpsRef.current) return   // already have a position
-    if (!navigator.geolocation) return
-    navigator.geolocation.getCurrentPosition(
-      (pos) => { gpsRef.current = { lat: pos.coords.latitude, lng: pos.coords.longitude } },
-      () => { /* ignore — bias is optional, we just won't have it */ },
-      { timeout: 5_000, enableHighAccuracy: false, maximumAge: 60_000 },
-    )
-  }, [])
 
   const handleQueryChange = (val: string) => {
     setQuery(val)
@@ -212,10 +201,24 @@ export function LocationPicker({
           suggestions?: Suggestion[]
           provider?: string
           canUseClientFallback?: boolean
+          canUseGbClientFallback?: boolean
           error?: { kind: string; message: string }
         }
 
         if (requestId !== searchSequenceRef.current) return
+
+        if (res.status === 502 && data.canUseGbClientFallback === true) {
+          try {
+            const suggestions = await requestGbPlaceSuggestions(val)
+            if (requestId !== searchSequenceRef.current) return
+            if (suggestions.length) {
+              setSuggestions(suggestions)
+              return
+            }
+          } catch {
+            if (requestId !== searchSequenceRef.current) return
+          }
+        }
 
         if (res.status === 502 && data.provider === 'Photon' && data.canUseClientFallback === true) {
           try {
@@ -352,9 +355,6 @@ export function LocationPicker({
               onClick={() => {
                 setTab(id)
                 setSelected(null)
-                // When switching to Search, silently try to get device GPS so
-                // autocomplete can bias results toward the user's actual location.
-                if (id === 'search') handleSearchTabActivated()
               }}
               className={cn(
                 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium transition-colors',
@@ -592,7 +592,11 @@ function SearchTab({
           Type a city, town, or full address to search.
         </p>
       )}
-      <p className="text-[10px] text-muted-foreground/70 text-center">Location results © OpenStreetMap contributors · Powered by Photon</p>
+      <p className="text-[10px] text-muted-foreground/70 text-center">
+        {suggestions.some(s => s.placeId.startsWith('os:'))
+          ? `Great Britain place names via Postcodes.io · ${GB_PLACE_ATTRIBUTION}`
+          : 'Location results © OpenStreetMap contributors · Powered by Photon'}
+      </p>
     </div>
   )
 }
