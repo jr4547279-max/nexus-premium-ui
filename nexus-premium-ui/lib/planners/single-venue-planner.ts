@@ -194,7 +194,7 @@ export function createSingleVenuePlanner(config: SingleVenuePlannerConfig): Plan
         goldenWindowQuality: matchQuality,
         groupMatchPercent,
         dataSource: 'real',
-        providerName: 'Google Places / OpenStreetMap',
+        providerName: venue.providerName,
         scoreReasons: scored.reasons,
       }
     },

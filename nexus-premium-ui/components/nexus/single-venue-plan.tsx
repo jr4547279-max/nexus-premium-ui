@@ -3,9 +3,10 @@
 import { cn } from '@/lib/utils'
 import { GlassCard } from './glass-card'
 import { Button } from '@/components/ui/button'
-import { RefreshCw, MapPin, Clock, ExternalLink, Check, AlertTriangle, Database, Globe } from 'lucide-react'
+import { RefreshCw, MapPin, Clock, ExternalLink, Check, AlertTriangle, Database, Globe, Navigation } from 'lucide-react'
 import type { PlannerResult, MatchQuality } from '@/lib/planners/planner-engine'
 import { format12h } from '@/lib/planners/scoring'
+import { buildDirectionsUrl } from '@/lib/venue-service'
 
 const QUALITY_STYLES: Record<MatchQuality, { label: string; className: string }> = {
   perfect: { label: 'PERFECT MATCH', className: 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' },
@@ -40,6 +41,7 @@ export function SingleVenuePlan({ plan, onRecalculate }: SingleVenuePlanProps) {
   const ratingKnown = venue.ratingKnown !== false && venue.rating > 0
   const priceKnown = venue.priceLevelKnown !== false
   const hoursKnown = venue.openingHoursKnown !== false
+  const directionsUrl = isRealData ? buildDirectionsUrl(venue) : null
 
   const openDuringWindow = (() => {
     if (!hoursKnown) return null
@@ -70,9 +72,9 @@ export function SingleVenuePlan({ plan, onRecalculate }: SingleVenuePlanProps) {
           {venue.address && <p className="text-[11px] text-muted-foreground mb-3">{venue.address}</p>}
           <div className="mb-3"><p className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1.5">Nexus match score</p><ScoreBar score={stop.score.total} /></div>
           {ratingKnown && <div className="flex items-center gap-1 text-[11px] text-amber-400 mb-3"><span>★</span><span>{venue.rating.toFixed(1)}</span><span className="text-muted-foreground">/5</span></div>}
-          {!ratingKnown && isRealData && <p className="text-[10px] text-muted-foreground italic mb-3">Rating not available on OpenStreetMap</p>}
+          {!ratingKnown && isRealData && <p className="text-[10px] text-muted-foreground italic mb-3">Rating not available{venue.providerName ? ` from ${venue.providerName}` : ''}</p>}
           {priceKnown && <div className="text-[11px] text-muted-foreground mb-3">{'£'.repeat(Math.max(1, Math.min(4, venue.priceLevel)))}<span className="ml-1 text-[10px] opacity-60">per person est.</span></div>}
-          <div className="flex gap-2">{venue.mapsUrl && <a href={venue.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/15 hover:bg-primary/25 text-primary text-[11px] font-medium transition-colors"><ExternalLink className="w-3 h-3" />Open in Maps</a>}{venue.website && <a href={venue.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muted/20 hover:bg-muted/30 text-muted-foreground text-[11px] font-medium transition-colors"><Globe className="w-3 h-3" />Website</a>}</div>
+          <div className="flex flex-wrap gap-2">{directionsUrl && <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/15 hover:bg-primary/25 text-primary text-[11px] font-medium transition-colors"><Navigation className="w-3 h-3" />Directions</a>}{venue.mapsUrl && <a href={venue.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/15 hover:bg-primary/25 text-primary text-[11px] font-medium transition-colors"><ExternalLink className="w-3 h-3" />Open in Maps</a>}{venue.website && <a href={venue.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muted/20 hover:bg-muted/30 text-muted-foreground text-[11px] font-medium transition-colors"><Globe className="w-3 h-3" />Website</a>}</div>
         </div>
       </div>
       {plan.scoreReasons && plan.scoreReasons.length > 0 && <div className="mb-4"><p className="text-[10px] text-muted-foreground uppercase tracking-wider mb-2">Why Nexus chose this</p><div className="space-y-1.5">{plan.scoreReasons.slice(0, 4).map((reason, i) => <div key={i} className="flex items-center gap-2 text-xs text-muted-foreground"><Check className="w-3 h-3 text-emerald-500 flex-shrink-0" /><span>{reason}</span></div>)}</div></div>}

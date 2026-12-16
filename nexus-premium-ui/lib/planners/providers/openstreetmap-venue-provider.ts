@@ -61,6 +61,7 @@ export class OpenStreetMapVenueProvider implements VenueProvider {
           address: venue.address,
           website: venue.website,
           isRealData: true,
+          providerName: 'OpenStreetMap',
         } satisfies PlannerVenue
       })
     return { venues, cached: result.cached, stale: result.stale }

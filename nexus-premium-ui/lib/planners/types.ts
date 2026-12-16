@@ -87,6 +87,7 @@ export interface PlannerVenue {
   distanceFromCentre: number  // km from the group's reference point
 
   // ── Provider transparency (all optional, backward-compatible) ─────────────
+  providerName?: 'OpenStreetMap' | 'Google Places'
   /** "Open in Maps" deep-link (OpenStreetMap or similar) */
   mapsUrl?: string | null
   /** Human-readable address or district */

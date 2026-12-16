@@ -328,4 +328,17 @@ test('authenticated Circle planning journey uses saved availability and enforces
   })).response.status, 404, 'non-members cannot write availability')
   const forbidden = await request(`/v1/circles/${circleId}/messages`, { cookie: charlie })
   assert.equal(forbidden.response.status, 404, 'non-members cannot read private Circle chat')
+
+  const kept = await request('/v1/circles', {
+    method: 'POST', cookie: alice, body: { name: 'Kept Circle' },
+  })
+  assert.equal(kept.response.status, 201)
+  const keptId = kept.data.circle.id
+  const beforeDelete = await request('/v1/circles', { cookie: alice })
+  const expectedIds = beforeDelete.data.circles.map((circle) => circle.id).filter((id) => id !== circleId).sort()
+  assert.ok(expectedIds.includes(keptId))
+  assert.equal((await request(`/v1/circles/${circleId}`, { method: 'DELETE', cookie: alice })).response.status, 200)
+  assert.equal((await request(`/v1/circles/${circleId}`, { cookie: alice })).response.status, 404)
+  const refreshed = await request('/v1/circles', { cookie: alice })
+  assert.deepEqual(refreshed.data.circles.map((circle) => circle.id).sort(), expectedIds, 'all other Circles remain in the refreshed list')
 })

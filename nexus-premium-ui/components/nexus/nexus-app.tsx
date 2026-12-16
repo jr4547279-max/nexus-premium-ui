@@ -121,6 +121,12 @@ export function NexusApp() {
 
   const handleCreateGroup = () => setCreateGroupOpen(true)
   const handleGroupCreated = () => setGroupsVersion((v) => v + 1)
+  const handleGroupRemoved = () => {
+    setSelectedGroupId('1')
+    setActiveRunPlan(null)
+    setGroupsVersion((v) => v + 1)
+    setCurrentScreen('groups')
+  }
 
   const handleLogout = async () => {
     await signOut()
@@ -189,7 +195,7 @@ export function NexusApp() {
     case 'group-detail':
       screenContent = (
         <div className="relative min-h-screen">
-          <GroupDetail groupId={selectedGroupId} onBack={() => setCurrentScreen(prevGroupScreen)} onViewGoldenWindow={() => setCurrentScreen('golden-window')} onNavigate={handleNavigate} onGroupDeleted={() => { setGroupsVersion((v) => v + 1); setCurrentScreen(prevGroupScreen) }} onStartRun={(plan) => { setActiveRunPlan(plan); setCurrentScreen('run-tracker') }} />
+          <GroupDetail groupId={selectedGroupId} onBack={() => setCurrentScreen(prevGroupScreen)} onViewGoldenWindow={() => setCurrentScreen('golden-window')} onNavigate={handleNavigate} onGroupDeleted={handleGroupRemoved} onStartRun={(plan) => { setActiveRunPlan(plan); setCurrentScreen('run-tracker') }} />
           {EXPERIMENTAL_FEATURES.liveLocation && isUuid(selectedGroupId) && (
             <button type="button" onClick={() => setCurrentScreen('live-event')} aria-label="Open live meetup" className="fixed bottom-24 right-4 z-30 flex items-center gap-2 rounded-full border border-primary/30 bg-background/95 px-4 py-3 text-sm font-semibold text-primary shadow-[0_0_28px_rgba(201,160,48,0.18)] backdrop-blur-xl transition active:scale-95">
               <Radio className="h-4 w-4" />Live meetup
@@ -211,7 +217,7 @@ export function NexusApp() {
     case 'golden-window':
       // Keep this route on the recovered Circle experience so the reveal is
       // always calculated from member-submitted availability by the API.
-      screenContent = <GroupDetail groupId={selectedGroupId} onBack={() => setCurrentScreen('group-detail')} onViewGoldenWindow={() => undefined} onNavigate={handleNavigate} />
+      screenContent = <GroupDetail groupId={selectedGroupId} onBack={() => setCurrentScreen('group-detail')} onViewGoldenWindow={() => undefined} onNavigate={handleNavigate} onGroupDeleted={handleGroupRemoved} />
       break
     case 'activity':
       screenContent = <ActivityScreen onBack={() => setCurrentScreen('home')} onNavigate={handleNavigate} />

@@ -127,7 +127,6 @@ export function VenueRecommendations({
   const [venues, setVenues] = useState<Venue[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [usingFallback, setUsingFallback] = useState(true)
   const [votes, setVotes] = useState<Record<string, 1 | -1 | 0>>({})
   const [venueSource, setVenueSource] = useState<string | null>(null)
   const [planId, setPlanId] = useState<string | null>(null)
@@ -173,7 +172,6 @@ export function VenueRecommendations({
       setVenues([])
       setLoading(false)
       setError(null)
-      setUsingFallback(true)
       setVenueSource(null)
       setShowAlternatives(false)
       setAltVenues([])
@@ -197,7 +195,6 @@ export function VenueRecommendations({
       if (cancelled) return
       if (result.error) setError(result.error)
       setVenues(result.venues)
-      setUsingFallback(false)
       setVenueSource(result.provider ?? (result.venues.length ? 'OpenStreetMap' : null))
       setLoading(false)
     })
@@ -353,7 +350,6 @@ export function VenueRecommendations({
         {goldenWindow ? <span className="text-[11px] text-muted-foreground">For {goldenWindow.start_time}–{goldenWindow.end_time}</span> : null}
       </div>
       {venueSource && venues.length > 0 && <p className="-mt-1 mb-2 text-[11px] text-muted-foreground" aria-live="polite">Live venue results · {venueSource}</p>}
-      {usingFallback && <p className="text-[10px] text-muted-foreground italic -mt-2 mb-1">Set a group location above to find real venues nearby.</p>}
 
       {loading ? (
         <GlassCard className="p-4"><div className="flex items-center gap-3" role="status" aria-live="polite"><span className="relative flex w-2.5 h-2.5"><span className="absolute inset-0 rounded-full bg-amber-400/50 animate-ping" /><span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.7)]" /></span><p className="text-sm text-muted-foreground">Searching nearby fits…</p></div></GlassCard>

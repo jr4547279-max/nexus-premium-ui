@@ -268,7 +268,7 @@ export async function GET(req: Request) {
 
   venues.sort((a, b) => b.score - a.score)
 
-  const payload = { venues, vibe, cached: false, fallback: usedFallback }
+  const payload = { venues, vibe, cached: false, fallback: usedFallback, provider: 'Google Places' }
   CACHE.set(cacheKey, { payload, expiresAt: Date.now() + CACHE_TTL_MS })
 
   return NextResponse.json(payload)

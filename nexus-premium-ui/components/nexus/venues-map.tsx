@@ -32,6 +32,8 @@ export default function VenuesMap({ center, venues, selectedId, onSelect, onOpen
     if (!hostRef.current) return
     let cancelled = false
     let map: MapInstance | null = null
+    let observer: ResizeObserver | null = null
+    let resizeFrame: number | null = null
     import('maplibre-gl').then((libre) => {
       if (cancelled || !hostRef.current) return
       libre.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs')
@@ -49,25 +51,35 @@ export default function VenuesMap({ center, venues, selectedId, onSelect, onOpen
         })
         mapRef.current = map
         map.addControl(new libre.NavigationControl({ showCompass: false }), 'top-right')
-        const resize = () => map?.resize()
-        const observer = new ResizeObserver(resize)
+        const resize = () => { if (!cancelled) map?.resize() }
+        observer = new ResizeObserver(resize)
         observer.observe(hostRef.current)
-        requestAnimationFrame(resize)
+        resizeFrame = requestAnimationFrame(resize)
         map.on('error', (event) => {
-          if (event.error) setError('Map tiles could not load. Venue results are still available below.')
+          if (!cancelled && event.error) setError('Map tiles could not load. Venue results are still available below.')
         })
-        map.once('load', () => { setError(null); setMapReady(true) })
-        map.on('remove', () => observer.disconnect())
+        map.once('load', () => {
+          if (!cancelled) { setError(null); setMapReady(true) }
+        })
       } catch {
         setError('The map could not be opened on this device. Venue results are still available below.')
       }
-    }).catch(() => setError('Map tools could not load. Venue results are still available below.'))
+    }).catch(() => {
+      if (!cancelled) setError('Map tools could not load. Venue results are still available below.')
+    })
     return () => {
       cancelled = true
-      markersRef.current.forEach((marker) => marker.remove())
-      markersRef.current = []
-      map?.remove()
+      if (resizeFrame !== null) cancelAnimationFrame(resizeFrame)
+      observer?.disconnect()
       mapRef.current = null
+      const markers = markersRef.current
+      markersRef.current = []
+      // The map is optional: a renderer teardown failure must not break
+      // navigation off the Circle page.
+      for (const marker of markers) {
+        try { marker.remove() } catch (error) { console.warn('[venues-map] marker cleanup failed', error) }
+      }
+      try { map?.remove() } catch (error) { console.warn('[venues-map] map cleanup failed', error) }
     }
     // Map creation is stable for this component lifetime; center updates use flyTo below.
     // eslint-disable-next-line react-hooks/exhaustive-deps

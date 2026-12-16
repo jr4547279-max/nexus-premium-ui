@@ -3,7 +3,7 @@
 /**
  * LocationPicker — bottom sheet with three location input methods:
  *   1. GPS   — device geolocation → reverse-geocoded via Nominatim proxy
- *   2. Search — Google Places Autocomplete (server-side key)
+ *   2. Search — Photon by default; Google Places if explicitly configured
  *   3. Map    — tap/click on an interactive Leaflet map
  *
  * Supports two save modes:
@@ -29,6 +29,7 @@ import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 import { updateUserLocation, extractCity } from '@/lib/profile-service'
 import { useAuth } from '@/lib/auth-context'
+import { requestPhotonBrowserFallback } from '@/lib/photon-search'
 
 // Dynamically imported so Leaflet (which uses window/document) never runs SSR
 const MapPicker = dynamic(() => import('./map-picker'), {
@@ -196,9 +197,10 @@ export function LocationPicker({
     if (debounceRef.current) clearTimeout(debounceRef.current)
     if (!val.trim()) { setSuggestions([]); setSearchError(null); setSearchLoading(false); return }
 
+    setSearchLoading(true)
+    setSearchError(null)
+    setSuggestions([])
     debounceRef.current = setTimeout(async () => {
-      setSearchLoading(true)
-      setSearchError(null)
       try {
         // Include device GPS as a location bias so ambiguous place names
         // (e.g. "Willingdon") resolve to the user's actual country.
@@ -208,10 +210,22 @@ export function LocationPicker({
         const res  = await fetch(`/nx/places/autocomplete?q=${encodeURIComponent(val)}${bias}`)
         const data = await res.json() as {
           suggestions?: Suggestion[]
+          provider?: string
+          canUseClientFallback?: boolean
           error?: { kind: string; message: string }
         }
 
         if (requestId !== searchSequenceRef.current) return
+
+        if (res.status === 502 && data.provider === 'Photon' && data.canUseClientFallback === true) {
+          try {
+            const suggestions = await requestPhotonBrowserFallback(val)
+            if (requestId === searchSequenceRef.current) setSuggestions(suggestions)
+            return
+          } catch {
+            if (requestId !== searchSequenceRef.current) return
+          }
+        }
 
         if (!res.ok || data.error) {
           // Distinguish API failures from genuine zero results
@@ -223,7 +237,7 @@ export function LocationPicker({
         }
       } catch {
         if (requestId !== searchSequenceRef.current) return
-        setSearchError('Could not reach the search service — check your connection.')
+        setSearchError('Could not reach the search service. Try dropping a pin on the map.')
         setSuggestions([])
       } finally {
         if (requestId === searchSequenceRef.current) setSearchLoading(false)

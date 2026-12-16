@@ -21,6 +21,7 @@ interface GooglePlacesResponse {
 }
 
 interface BrowserVenueResponse {
+  provider?: string
   venues?: Array<{
     id?: string
     name?: string
@@ -82,6 +83,7 @@ function mapBrowserVenue(
   activityId: string,
   venue: NonNullable<BrowserVenueResponse['venues']>[number],
   index: number,
+  providerName: PlannerVenue['providerName'],
   location: { lat: number; lng: number },
 ): PlannerVenue | null {
   const name = venue.name?.trim()
@@ -120,6 +122,7 @@ function mapBrowserVenue(
     address: venue.address ?? null,
     website: null,
     isRealData: true,
+    providerName,
     photoUrl: venue.photo_url ?? null,
     ratingCount,
   } as PlannerVenue
@@ -157,8 +160,11 @@ async function searchBrowserProxyVenues(
     throw new Error(data.error ?? `Venue service returned HTTP ${res.status}.`)
   }
 
+  const providerName = data.provider === 'OpenStreetMap' || data.provider === 'Google Places'
+    ? data.provider
+    : undefined
   return (data.venues ?? [])
-    .map((venue, index) => mapBrowserVenue(activityId, venue, index, location))
+    .map((venue, index) => mapBrowserVenue(activityId, venue, index, providerName, location))
     .filter((venue): venue is PlannerVenue => venue !== null)
     .slice(0, 30)
 }
@@ -245,6 +251,7 @@ async function searchGoogleVenues(
         address: place.formattedAddress ?? null,
         website: null,
         isRealData: true,
+        providerName: 'Google Places',
         photoUrl,
         ratingCount,
       } as PlannerVenue & { ratingCount: number; photoUrl: string | null }
