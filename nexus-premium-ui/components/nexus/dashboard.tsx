@@ -5,7 +5,7 @@ import { SocialHome } from './social-home'
 interface DashboardProps {
   onGroupClick: (groupId: string) => void
   onNavigate: (screen: string) => void
-  onCreateGroup?: () => void
+  onCreateGroup?: (activityId?: string) => void
 }
 
 /**

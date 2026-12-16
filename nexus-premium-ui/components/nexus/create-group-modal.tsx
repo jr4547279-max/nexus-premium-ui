@@ -21,6 +21,7 @@ import type { AnyActivity } from '@/lib/activities/types'
 
 interface CreateGroupModalProps {
   open: boolean
+  initialActivity?: AnyActivity
   onOpenChange: (open: boolean) => void
   onCreated?: (groupId: string, activity?: AnyActivity) => void
 }
@@ -29,11 +30,11 @@ const EMOJI_CHOICES = ['👥', '🍺', '👨‍👩‍👧‍👦', '🏔️', '
 
 type Step = 'details' | 'activity'
 
-export function CreateGroupModal({ open, onOpenChange, onCreated }: CreateGroupModalProps) {
+export function CreateGroupModal({ open, initialActivity, onOpenChange, onCreated }: CreateGroupModalProps) {
   const [step, setStep] = useState<Step>('details')
   const [name, setName] = useState('')
-  const [emoji, setEmoji] = useState('👥')
-  const [activity, setActivity] = useState<AnyActivity | null>(null)
+  const [emoji, setEmoji] = useState(initialActivity?.emoji ?? '👥')
+  const [activity, setActivity] = useState<AnyActivity | null>(initialActivity ?? null)
   const [submitting, setSubmitting] = useState(false)
 
   const reset = () => {

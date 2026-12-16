@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { GoldenRing } from './golden-ring'
 import { Check, ChevronRight, ArrowLeft } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { toast } from 'sonner'
 import { onboardingSteps } from '@/lib/mock-data'
 
 interface OnboardingFlowProps {
@@ -90,6 +91,25 @@ export function OnboardingFlow({ onComplete, onBack, editMode = false }: Onboard
 
   const isSelected = (optionId: string) => (selections[step.id] || []).includes(optionId)
 
+  const handleSkip = async () => {
+    if (!user || editMode) {
+      onComplete()
+      return
+    }
+
+    setSaving(true)
+    try {
+      const saved = await updateProfile(user.id, { onboarding_completed: true })
+      if (!saved?.onboarding_completed) throw new Error('Skip was not saved')
+      await refreshProfile()
+    } catch {
+      toast.warning('Nexus couldn’t remember that you skipped setup. You can still continue.')
+    } finally {
+      setSaving(false)
+      onComplete()
+    }
+  }
+
   const handleNext = async () => {
     if (isLastStep) {
       if (user) {
@@ -135,7 +155,8 @@ export function OnboardingFlow({ onComplete, onBack, editMode = false }: Onboard
             {currentStep + 1} / {onboardingSteps.length}
           </span>
           <button 
-            onClick={onComplete}
+            onClick={handleSkip}
+            disabled={saving}
             className="text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
             Skip

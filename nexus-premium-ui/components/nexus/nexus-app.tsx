@@ -19,6 +19,7 @@ import { ProfileScreen } from './profile-screen'
 import { SocialPeopleScreen } from './social-people-screen'
 import { GoldenRing } from './golden-ring'
 import { CreateGroupModal } from './create-group-modal'
+import { getActivityById } from '@/lib/activities/registry'
 import { joinGroupByInvite } from '@/lib/group-service'
 import { DevTestPanel } from './dev-test-panel'
 import { EXPERIMENTAL_FEATURES } from '@/lib/experimental-features'
@@ -55,7 +56,7 @@ export function NexusApp() {
   const [selectedGroupId, setSelectedGroupId] = useState<string>('1')
   const [prevGroupScreen, setPrevGroupScreen] = useState<Screen>('home')
   const [onboardingReturnTo, setOnboardingReturnTo] = useState<Screen>('home')
-  const [createGroupOpen, setCreateGroupOpen] = useState(false)
+  const [groupDraft, setGroupDraft] = useState<{ activityId?: string } | null>(null)
   const [groupsVersion, setGroupsVersion] = useState(0)
   const [activeRunPlan, setActiveRunPlan] = useState<PlannerResult | null>(null)
   const initializedRef = useRef(false)
@@ -119,7 +120,7 @@ export function NexusApp() {
     setCurrentScreen(screen as Screen)
   }
 
-  const handleCreateGroup = () => setCreateGroupOpen(true)
+  const handleCreateGroup = (activityId?: string) => setGroupDraft({ activityId })
   const handleGroupCreated = () => setGroupsVersion((v) => v + 1)
   const handleGroupRemoved = () => {
     setSelectedGroupId('1')
@@ -180,7 +181,12 @@ export function NexusApp() {
       screenContent = (
         <>
           <Dashboard key={`dashboard-${groupsVersion}`} onGroupClick={(id) => handleGroupClick(id, 'home')} onNavigate={handleNavigate} onCreateGroup={handleCreateGroup} />
-          <CreateGroupModal open={createGroupOpen} onOpenChange={setCreateGroupOpen} onCreated={handleGroupCreated} />
+          {groupDraft && <CreateGroupModal
+            open
+            initialActivity={groupDraft.activityId ? getActivityById(groupDraft.activityId) : undefined}
+            onOpenChange={(open) => { if (!open) setGroupDraft(null) }}
+            onCreated={handleGroupCreated}
+          />}
         </>
       )
       break
@@ -188,7 +194,12 @@ export function NexusApp() {
       screenContent = (
         <>
           <GroupsScreen key={`groups-${groupsVersion}`} onGroupClick={(id) => handleGroupClick(id, 'groups')} onNavigate={handleNavigate} onCreateGroup={handleCreateGroup} />
-          <CreateGroupModal open={createGroupOpen} onOpenChange={setCreateGroupOpen} onCreated={handleGroupCreated} />
+          {groupDraft && <CreateGroupModal
+            open
+            initialActivity={groupDraft.activityId ? getActivityById(groupDraft.activityId) : undefined}
+            onOpenChange={(open) => { if (!open) setGroupDraft(null) }}
+            onCreated={handleGroupCreated}
+          />}
         </>
       )
       break

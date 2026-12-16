@@ -24,8 +24,15 @@ import {
 interface SocialHomeProps {
   onGroupClick: (groupId: string) => void
   onNavigate: (screen: string) => void
-  onCreateGroup?: () => void
+  onCreateGroup?: (activityId?: string) => void
 }
+
+const QUICK_PLANS = [
+  { label: 'Pub night', activityId: 'pub-crawl' },
+  { label: 'Dinner', activityId: 'restaurant' },
+  { label: 'Walk', activityId: 'walking' },
+  { label: 'Something new', activityId: undefined },
+] as const
 
 const routeCards = [
   {
@@ -80,14 +87,14 @@ const feedItems = [
 export function SocialHome({ onGroupClick, onNavigate, onCreateGroup }: SocialHomeProps) {
   const { user, profile } = useAuth()
   const { groups: realGroups, loading: groupsLoading } = useGroups()
-  const [idea, setIdea] = useState('')
+  const [idea, setIdea] = useState<(typeof QUICK_PLANS)[number] | null>(null)
   const groups = realGroups ?? []
 
   const displayName = profile?.display_name || user?.email?.split('@')[0] || 'there'
   const city = extractCity(profile?.formatted_address) || 'your area'
 
   const startPlanning = () => {
-    if (onCreateGroup) onCreateGroup()
+    if (onCreateGroup) onCreateGroup(idea?.activityId)
     else onNavigate('groups')
   }
 
@@ -120,9 +127,10 @@ export function SocialHome({ onGroupClick, onNavigate, onCreateGroup }: SocialHo
             <h2 className="mt-3 text-xl font-semibold">You bring the idea. Nexus does the organising.</h2>
             <p className="mt-2 max-w-[290px] text-xs leading-5 text-muted-foreground">Tell us roughly what you fancy. We’ll use the group, availability, location and preferences to work towards the best plan.</p>
             <div className="mt-4 flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-              {['Pub night', 'Dinner', 'Walk', 'Something new'].map((option) => (
+              {QUICK_PLANS.map((option) => (
                 <button
-                  key={option}
+                  key={option.label}
+                  aria-pressed={idea === option}
                   onClick={() => setIdea(option)}
                   className={cn(
                     'shrink-0 rounded-full border px-3 py-1.5 text-xs transition-colors',
@@ -131,7 +139,7 @@ export function SocialHome({ onGroupClick, onNavigate, onCreateGroup }: SocialHo
                       : 'border-border/40 bg-muted/20 text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  {option}
+                  {option.label}
                 </button>
               ))}
             </div>
@@ -140,7 +148,7 @@ export function SocialHome({ onGroupClick, onNavigate, onCreateGroup }: SocialHo
                 onClick={startPlanning}
                 className="flex-1 rounded-xl bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
               >
-                {idea ? `Plan ${idea.toLowerCase()}` : 'Start a plan'}
+                {idea ? `Plan ${idea.label.toLowerCase()}` : 'Start a plan'}
                 <ArrowRight className="ml-1.5 inline h-4 w-4" />
               </button>
               <button
