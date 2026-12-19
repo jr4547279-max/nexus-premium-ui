@@ -76,17 +76,26 @@ export async function castVote(messageId: string, optionId: string, _userId: str
 export function subscribeToMessages(groupId: string, onInsert: (message: GroupMessage) => void, onUpdate?: (message: GroupMessage) => void) {
   let disposed = false
   const scheme = nexusApiOrigin ? new URL(nexusApiOrigin).protocol === 'https:' ? 'wss:' : 'ws:' : location.protocol === 'https:' ? 'wss:' : 'ws:'
-  const socket = new WebSocket(`${scheme}//${nexusApiOrigin ? new URL(nexusApiOrigin).host : location.host}/v1/circles/${encodeURIComponent(groupId)}/live`)
-  socket.onmessage = (event) => {
+  let socket: WebSocket | null = null
+  try {
+    socket = new WebSocket(`${scheme}//${nexusApiOrigin ? new URL(nexusApiOrigin).host : location.host}/v1/circles/${encodeURIComponent(groupId)}/live`)
+  } catch { /* Polling below also covers unavailable WebSocket. */ }
+  if (socket) socket.onmessage = (event) => {
     try {
       const payload = JSON.parse(String(event.data)) as { type: string; message?: GroupMessage }
       if (!disposed && payload.message) onInsert(payload.message)
     } catch { /* Ignore malformed realtime payloads. */ }
   }
+  let pending = false
   const poll = window.setInterval(async () => {
-    if (disposed || socket.readyState === WebSocket.OPEN) return
-    const latest = await fetchMessages(groupId)
-    if (!disposed) latest.forEach(onUpdate ?? onInsert)
+    if (disposed || pending || socket?.readyState === WebSocket.OPEN) return
+    pending = true
+    try {
+      const latest = await fetchMessages(groupId)
+      if (!disposed) latest.forEach(onUpdate ?? onInsert)
+    } finally {
+      pending = false
+    }
   }, 5000)
-  return () => { disposed = true; window.clearInterval(poll); socket.close() }
+  return () => { disposed = true; window.clearInterval(poll); socket?.close() }
 }

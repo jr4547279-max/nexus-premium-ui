@@ -5,6 +5,7 @@ import { BarChart2, ExternalLink, ImageIcon, Loader2, MapPin, MessageCircle, Plu
 import { cn } from '@/lib/utils'
 import { useAuth } from '@/lib/auth-context'
 import type { GroupMember } from '@/lib/group-service'
+import { mergeMessages } from '@/lib/chat-merge'
 import {
   castVote,
   fetchMessages,
@@ -64,26 +65,24 @@ export function GroupChat({ groupId, groupName }: GroupChatProps) {
   const [photoBusy, setPhotoBusy] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
+  const locationRequest = useRef(0)
+  const receive = useCallback((message: GroupMessage) => setMessages(current => mergeMessages(current, [message])), [])
+  useEffect(() => () => { locationRequest.current++ }, [groupId])
 
   useEffect(() => {
     let alive = true
     setLoading(true)
     fetchMessages(groupId).then((nextMessages) => {
       if (!alive) return
-      setMessages(nextMessages)
+      setMessages(current => mergeMessages(nextMessages, current))
       setLoading(false)
     })
     return () => { alive = false }
   }, [groupId])
 
   useEffect(() => {
-    const unsubscribe = subscribeToMessages(
-      groupId,
-      (message) => setMessages((current) => current.some((item) => item.id === message.id) ? current : [...current, message]),
-      (message) => setMessages((current) => current.map((item) => item.id === message.id ? message : item)),
-    )
-    return unsubscribe
-  }, [groupId])
+    return subscribeToMessages(groupId, receive, receive)
+  }, [groupId, receive])
 
   useEffect(() => {
     const timer = window.setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 60)
@@ -96,14 +95,15 @@ export function GroupChat({ groupId, groupName }: GroupChatProps) {
     setInput('')
     startSend(async () => {
       const sent = await sendMessage(groupId, user.id, text)
-      if (!sent) setInput(text)
+      if (sent) receive(sent)
+      else setInput(current => current || text)
     })
-  }, [groupId, input, user?.id])
+  }, [groupId, input, receive, user?.id])
 
   const handleVote = useCallback(async (messageId: string, optionId: string) => {
     if (!user?.id || !await castVote(messageId, optionId, user.id)) return
     const refreshed = await fetchMessages(groupId)
-    setMessages(refreshed)
+    setMessages(current => mergeMessages(current, refreshed))
   }, [groupId, user?.id])
 
   const shareLocation = useCallback(async () => {
@@ -113,9 +113,11 @@ export function GroupChat({ groupId, groupName }: GroupChatProps) {
       window.alert('Location sharing is not supported on this device.')
       return
     }
+    const request = ++locationRequest.current
     await new Promise<void>((resolve) => {
       navigator.geolocation.getCurrentPosition(
         async ({ coords }) => {
+          if (request !== locationRequest.current) { resolve(); return }
           const lat = coords.latitude
           const lng = coords.longitude
           const url = `https://www.google.com/maps?q=${lat},${lng}`
@@ -123,17 +125,20 @@ export function GroupChat({ groupId, groupName }: GroupChatProps) {
             location: { lat, lng },
             url,
           })
-          if (!ok) window.alert('We could not share your location. Please try again.')
+          if (request === locationRequest.current) {
+            if (ok) receive(ok)
+            else window.alert('We could not share your location. Please try again.')
+          }
           resolve()
         },
         () => {
-          window.alert('Location permission was denied. You can enable it in your browser settings.')
+          if (request === locationRequest.current) window.alert('Could not get your location. Check browser permissions and try again.')
           resolve()
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 },
       )
     })
-  }, [groupId, user?.id])
+  }, [groupId, receive, user?.id])
 
   const shareRoute = useCallback(async (destination: string) => {
     if (!user?.id) return false
@@ -231,7 +236,7 @@ export function GroupChat({ groupId, groupName }: GroupChatProps) {
 
       {pollOpen && user?.id && <PollCreatorModal groupId={groupId} userId={user.id} onClose={() => setPollOpen(false)} />}
       {routeOpen && <RouteModal onClose={() => setRouteOpen(false)} onShare={shareRoute} />}
-      {locationOpen && <ConfirmModal title="Share your location?" description="Your current location will be visible to everyone in this group." confirm="Share location" onCancel={() => setLocationOpen(false)} onConfirm={shareLocation} />}
+      {locationOpen && <ConfirmModal title="Share your location?" description="Your exact location will be stored in this group’s chat and visible to its members. This is a one-time pin, not live tracking." confirm="Share location" onCancel={() => setLocationOpen(false)} onConfirm={shareLocation} />}
     </>
   )
 }

@@ -45,6 +45,22 @@ async function photonSuggestions(q: string, bias?: { lat: number; lng: number })
   return suggestions
 }
 
+async function gbPlaceResponse(q: string) {
+  const key = q.trim().replace(/\s+/g, ' ').toLowerCase()
+  const cached = gbPlaceCache.get(key)
+  let suggestions = cached && cached.expiresAt > Date.now() ? cached.suggestions : undefined
+  if (!suggestions) {
+    suggestions = await requestGbPlaceSuggestions(q)
+    if (gbPlaceCache.size >= 256) gbPlaceCache.delete(gbPlaceCache.keys().next().value!)
+    gbPlaceCache.set(key, { suggestions, expiresAt: Date.now() + 10 * 60_000 })
+  }
+  if (!suggestions.length) return null
+  return NextResponse.json(
+    { suggestions, attribution: GB_PLACE_ATTRIBUTION, provider: 'Postcodes.io' },
+    { headers: { 'Cache-Control': 'private, max-age=300' } },
+  )
+}
+
 // Google Places (New) API hard maximum for circle bias radius.
 const MAX_BIAS_RADIUS_M = 50_000   // 50 km
 
@@ -173,22 +189,22 @@ export async function GET(req: Request) {
     const bias = Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180 ? { lat, lng } : undefined
     try {
       const suggestions = await photonSuggestions(q, bias)
+      if (!suggestions.length && isGbPlaceName(q)) {
+        try {
+          const fallback = await gbPlaceResponse(q)
+          if (fallback) return fallback
+        } catch {
+          // Photon successfully found no results; the optional second provider does not change that outcome.
+        }
+      }
       return NextResponse.json({ suggestions, attribution: '© OpenStreetMap contributors', provider: 'Photon' }, { headers: { 'Cache-Control': 'private, max-age=300' } })
     } catch (error) {
       console.warn('[autocomplete] Photon request failed', error instanceof Error ? error.message : 'Unknown error')
       let canUseGbClientFallback = false
-      if (isGbPlaceName(q)) {
+      if (isGbPlaceName(q) && mayRetryPhotonInBrowser(error)) {
         try {
-          const key = q.trim().toLowerCase()
-          const cached = gbPlaceCache.get(key)
-          const suggestions = cached && cached.expiresAt > Date.now()
-            ? cached.suggestions
-            : await requestGbPlaceSuggestions(q)
-          if (gbPlaceCache.size >= 256) gbPlaceCache.delete(gbPlaceCache.keys().next().value!)
-          gbPlaceCache.set(key, { suggestions, expiresAt: Date.now() + 10 * 60_000 })
-          if (suggestions.length) return NextResponse.json({
-            suggestions, attribution: GB_PLACE_ATTRIBUTION, provider: 'Postcodes.io',
-          }, { headers: { 'Cache-Control': 'private, max-age=300' } })
+          const fallback = await gbPlaceResponse(q)
+          if (fallback) return fallback
         } catch (fallbackError) {
           canUseGbClientFallback = mayRetryGbPlaceInBrowser(fallbackError)
           console.warn('[autocomplete] Postcodes.io request failed', fallbackError instanceof Error ? fallbackError.message : 'Unknown error')

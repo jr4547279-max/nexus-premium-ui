@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { LocationPicker, extractCity } from './location-picker'
 import { updateUserPreferences } from '@/lib/profile-service'
-import { Calendar, Bell, User, ChevronRight, LogOut, Moon, Globe, Trash2, Check, MapPin, Pencil } from 'lucide-react'
+import { Calendar, Bell, User, ChevronRight, LogOut, Globe, Trash2, Check, MapPin, Pencil } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { mockUser } from '@/lib/mock-data'
 
@@ -28,10 +28,17 @@ const COPY: Record<Language, Record<string, string>> = {
   de: { profile: 'Profil', location: 'Standort', noLocation: 'Kein Standort', locationHelp: 'Für Golden-Window-Mittelpunkte erforderlich', cityOnly: 'Nur die Stadt wird Gruppenmitgliedern angezeigt', update: 'Aktualisieren', setLocation: 'Standort festlegen', calendars: 'Verbundene Kalender', connected: 'Verbunden', addCalendar: 'Kalender hinzufügen', preferences: 'Einstellungen', notifications: 'Benachrichtigungen', darkMode: 'Dunkler Modus', language: 'Sprache', editPreferences: 'Profil & Einstellungen bearbeiten', privacy: 'Datenschutz-, Abrechnungs- und Support-Einstellungen folgen', delete: 'Konto löschen', signOut: 'Abmelden', account: 'Konto', languageSaved: 'Spracheinstellung gespeichert', themeSaved: 'Theme-Einstellung gespeichert', notificationSaved: 'Benachrichtigungseinstellung gespeichert', deletion: 'Konto löschen', deletionHelp: 'Die Kontolöschung ist noch nicht verfügbar.' },
 }
 
+const APPEARANCE: Record<Language, Record<Theme | 'title', string>> = {
+  en: { title: 'Appearance', light: 'Light', dark: 'Dark', system: 'System' },
+  fr: { title: 'Apparence', light: 'Clair', dark: 'Sombre', system: 'Système' },
+  es: { title: 'Apariencia', light: 'Claro', dark: 'Oscuro', system: 'Sistema' },
+  de: { title: 'Design', light: 'Hell', dark: 'Dunkel', system: 'System' },
+}
+
 export function ProfileScreen({ onBack: _onBack, onNavigate, onLogout }: ProfileScreenProps) {
   const { user, profile, refreshProfile } = useAuth()
-  const { resolvedTheme, setTheme } = useTheme()
-  const isDark = resolvedTheme === 'dark'
+  const { theme, setTheme } = useTheme()
+  const [themeSaving, setThemeSaving] = useState(false)
   const [notifications, setNotifications] = useState(profile?.preferences?.notifications ?? true)
   const [showLangPicker, setShowLangPicker] = useState(false)
   const initialLanguage = profile?.preferences?.language as Language | undefined
@@ -44,8 +51,16 @@ export function ProfileScreen({ onBack: _onBack, onNavigate, onLogout }: Profile
       document.documentElement.lang = profile.preferences.language
     }
     if (typeof profile?.preferences?.notifications === 'boolean') setNotifications(profile.preferences.notifications)
-    if (profile?.preferences?.theme && ['light', 'dark', 'system'].includes(profile.preferences.theme)) setTheme(profile.preferences.theme)
-  }, [profile?.preferences?.language, profile?.preferences?.notifications, profile?.preferences?.theme, setTheme])
+  }, [profile?.preferences?.language, profile?.preferences?.notifications])
+
+  useEffect(() => {
+    const preference = profile?.preferences?.theme
+    if (preference !== 'light' && preference !== 'dark' && preference !== 'system') return
+    try {
+      const saved = localStorage.getItem('theme')
+      if (saved !== 'light' && saved !== 'dark' && saved !== 'system') setTheme(preference)
+    } catch { /* Storage may be blocked by the browser. */ }
+  }, [profile?.preferences?.theme, setTheme])
 
   const t = COPY[selectedLang] ?? COPY.en
   const emailPrefix = user?.email?.split('@')[0] ?? ''
@@ -62,6 +77,25 @@ export function ProfileScreen({ onBack: _onBack, onNavigate, onLogout }: Profile
     if (!result) { toast.error('Could not save preference', { description: 'Please try again.' }); return }
     await refreshProfile()
     toast.success(success)
+  }
+
+  const changeTheme = async (next: Theme) => {
+    if (themeSaving || next === theme) return
+    setTheme(next)
+    if (!user) return
+    setThemeSaving(true)
+    try {
+      if (!await updateUserPreferences(user.id, { theme: next })) {
+        toast.error('Theme changed on this device only', { description: 'Could not sync your account preference.' })
+        return
+      }
+      await refreshProfile()
+      toast.success(t.themeSaved)
+    } catch {
+      toast.error('Theme changed on this device only')
+    } finally {
+      setThemeSaving(false)
+    }
   }
 
   return (
@@ -90,7 +124,17 @@ export function ProfileScreen({ onBack: _onBack, onNavigate, onLogout }: Profile
 
         <section className="mb-5"><h2 className="text-[10px] text-muted-foreground uppercase tracking-wider mb-2">{t.preferences}</h2><GlassCard className="divide-y divide-border/30 p-0">
           <SettingsRow icon={<Bell className="w-4 h-4" />} label={t.notifications} action={<Switch checked={notifications} onCheckedChange={val => { setNotifications(val); void savePreference({ notifications: val }, t.notificationSaved) }} />} />
-          <SettingsRow icon={<Moon className="w-4 h-4" />} label={t.darkMode} action={<Switch checked={isDark} onCheckedChange={val => { const theme: Theme = val ? 'dark' : 'light'; setTheme(theme); void savePreference({ theme }, t.themeSaved) }} />} />
+          <fieldset className="p-3" disabled={themeSaving}>
+            <legend className="px-1 text-xs font-medium">{APPEARANCE[selectedLang].title}</legend>
+            <div className="grid grid-cols-3 gap-2">
+              {(['light', 'dark', 'system'] as const).map(mode => (
+                <label key={mode} className="flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg border border-border px-1 text-xs has-[:checked]:bg-primary/10">
+                  <input type="radio" name="appearance" value={mode} checked={(theme ?? 'system') === mode} onChange={() => void changeTheme(mode)} className="accent-primary" />
+                  {APPEARANCE[selectedLang][mode]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <div><SettingsRow icon={<Globe className="w-4 h-4" />} label={t.language} value={currentLang.label} hasChevron onClick={() => setShowLangPicker(!showLangPicker)} />{showLangPicker && <div className="px-3 pb-2 space-y-1">{LANGUAGES.map(lang => <button key={lang.code} onClick={() => { setSelectedLang(lang.code); setShowLangPicker(false); document.documentElement.lang = lang.code; void savePreference({ language: lang.code }, COPY[lang.code].languageSaved) }} className={cn('w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-colors', selectedLang === lang.code ? 'bg-primary/10 text-primary' : 'hover:bg-muted/50 text-muted-foreground')}><span>{lang.label}</span>{selectedLang === lang.code && <Check className="w-3.5 h-3.5" />}</button>)}</div>}</div>
           <SettingsRow icon={<User className="w-4 h-4" />} label={t.editPreferences} hasChevron onClick={() => onNavigate('onboarding')} />
         </GlassCard></section>

@@ -1457,6 +1457,7 @@ export function GroupDetail({ groupId, onBack, onViewGoldenWindow, onNavigate, o
         {/* ── Group Chat ── */}
         {realMode && activeSection === 'chat' && (
           <GroupChat
+            key={groupId}
             groupId={groupId}
             groupName={name}
             members={realMembers}

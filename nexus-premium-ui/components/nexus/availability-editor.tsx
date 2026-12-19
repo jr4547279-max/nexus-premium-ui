@@ -69,6 +69,7 @@ export function AvailabilityEditor({
   const [copyTargets, setCopyTargets] = useState<Set<number>>(new Set())
 
   const dirty = slotsKey(mySlots) !== slotsKey(savedSlots)
+  const canSubmitEmpty = !!currentUserId && mySlots.length === 0 && !submittedMemberIds.has(currentUserId)
   const isValid = mySlots.every(slotIsValid)
   const invalidCount = mySlots.filter((slot) => !slotIsValid(slot)).length
 
@@ -163,7 +164,7 @@ export function AvailabilityEditor({
   }
 
   const handleSave = async () => {
-    if (!dirty || !isValid || saving) return
+    if (!currentUserId || (!dirty && !canSubmitEmpty) || !isValid || saving) return
     setSaving(true)
     setSuccessMessage(null)
     setSaveError(null)
@@ -176,7 +177,7 @@ export function AvailabilityEditor({
     }
     const committed = sortSlots(mySlots)
     setSavedSlots(committed)
-    setSuccessMessage(`${inserted === 0 ? 'Availability cleared' : `${inserted} time window${inserted === 1 ? '' : 's'} saved`} for your Circle.`)
+    setSuccessMessage(`${inserted === 0 ? 'No times shared' : `${inserted} time window${inserted === 1 ? '' : 's'} saved`} for your Circle.`)
     if (currentUserId) setSubmittedMemberIds((current) => new Set([...current, currentUserId]))
     toast.success('Availability saved')
     onSaved(committed)
@@ -310,8 +311,8 @@ export function AvailabilityEditor({
 
             {invalidCount > 0 && <p className="text-xs text-amber-200" role="status">Fix {invalidCount} time window{invalidCount === 1 ? '' : 's'} to save your changes.</p>}
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-              <Button type="button" onClick={handleSave} disabled={!dirty || !isValid || saving} aria-busy={saving} className="min-h-12 flex-1 rounded-xl bg-primary text-primary-foreground glow-gold disabled:cursor-not-allowed disabled:opacity-40">
-                {saving ? 'Saving…' : 'Save availability'}
+              <Button type="button" onClick={handleSave} disabled={!currentUserId || (!dirty && !canSubmitEmpty) || !isValid || saving} aria-busy={saving} className="min-h-12 flex-1 rounded-xl bg-primary text-primary-foreground glow-gold disabled:cursor-not-allowed disabled:opacity-40">
+                {saving ? 'Saving…' : mySlots.length === 0 ? 'Submit no times' : 'Save availability'}
                 {!saving && <Check className="ml-2 h-4 w-4" aria-hidden="true" />}
               </Button>
               {dirty && <span className="text-center text-xs text-muted-foreground sm:text-left">Changes aren’t shared until saved.</span>}

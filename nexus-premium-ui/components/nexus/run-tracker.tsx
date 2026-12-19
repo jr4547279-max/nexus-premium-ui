@@ -14,7 +14,7 @@
 //          • Flag markers   = start / finish waypoints
 //
 // GPS:     navigator.geolocation.watchPosition — high accuracy
-//          • Skips points with accuracy > 50 m
+//          • Skips points with accuracy > 100 m
 //          • Skips jumps > 200 m between consecutive points (GPS glitch)
 //          • Stops tracking when paused or finished
 //          • Cleaned up on unmount (no listener leaks)
@@ -48,7 +48,7 @@ import {
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-type RunState  = 'idle' | 'tracking' | 'paused' | 'finished'
+type RunState  = 'idle' | 'locating' | 'tracking' | 'paused' | 'finished'
 type GpsStatus = 'unsupported' | 'searching' | 'good' | 'weak' | 'denied' | 'error'
 
 interface GpsTrailPoint {
@@ -56,6 +56,7 @@ interface GpsTrailPoint {
   lng:       number
   accuracy:  number
   timestamp: number
+  gap?: boolean
   speedMs?:  number   // m/s from Geolocation API, if available
 }
 
@@ -72,10 +73,8 @@ interface RunSummary {
 const OFF_ROUTE_THRESHOLD_KM = 0.05    // 50 m
 
 /** Skip GPS points with accuracy worse than this */
-const MAX_ACCURACY_M = 50
-
-/** Skip GPS jumps larger than this (GPS glitch protection) */
-const MAX_JUMP_KM = 0.2                // 200 m between consecutive updates
+const MAX_ACCURACY_M = 100
+const MAX_FIX_AGE_MS = 30_000
 
 /** OSM tile layer */
 const OSM_TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
@@ -152,6 +151,8 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
 
   // GPS & run lifecycle
   const watchIdRef          = useRef<number | null>(null)
+  const watchEpochRef = useRef(0)
+  const breakTrailRef = useRef(false)
   const timerRef            = useRef<ReturnType<typeof setInterval> | null>(null)
   const runStateRef         = useRef<RunState>('idle')
   const trailRef            = useRef<GpsTrailPoint[]>([])
@@ -343,11 +344,30 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
     const { latitude, longitude, accuracy } = pos.coords
     const speedMs = pos.coords.speed ?? undefined
 
-    // Update GPS status
+    if (runStateRef.current !== 'locating' && runStateRef.current !== 'tracking') return
+    if (![latitude, longitude, accuracy, pos.timestamp].every(Number.isFinite) ||
+        Math.abs(latitude) > 90 || Math.abs(longitude) > 180 || accuracy <= 0 ||
+        Date.now() - pos.timestamp > MAX_FIX_AGE_MS) return
     if (accuracy > MAX_ACCURACY_M) {
       setGpsStatus('weak')
-    } else {
-      setGpsStatus('good')
+      setPermError('Weak GPS. Move outdoors or enable precise location. This fix was not recorded.')
+      return
+    }
+
+    const trail = trailRef.current
+    const prev = trail.at(-1)
+    const elapsedMs = prev ? pos.timestamp - prev.timestamp : 0
+    if (prev && elapsedMs <= 0) return
+    const gap = !!prev && (breakTrailRef.current || elapsedMs > MAX_FIX_AGE_MS)
+    const deltaKm = prev ? haversineKm(prev.lat, prev.lng, latitude, longitude) : 0
+    if (prev && !gap && deltaKm * 1000 > Math.max(60, elapsedMs * 0.045 + accuracy + 20)) return
+    breakTrailRef.current = false
+    setGpsStatus(accuracy > 50 ? 'weak' : 'good')
+    setPermError(null)
+    if (runStateRef.current === 'locating') {
+      runStateRef.current = 'tracking'
+      setRunState('tracking')
+      timerRef.current ??= setInterval(() => setElapsedSeconds(seconds => seconds + 1), 1000)
     }
 
     // Update position marker (always, not just when tracking)
@@ -392,27 +412,13 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
       })
     }
 
-    // Only add to trail when actively tracking
-    if (runStateRef.current !== 'tracking') return
-
-    // Skip poor accuracy points
-    if (accuracy > MAX_ACCURACY_M) return
-
-    const trail = trailRef.current
-    const prev  = trail[trail.length - 1]
-
-    // GPS glitch filter: skip huge jumps
-    if (prev) {
-      const jump = haversineKm(prev.lat, prev.lng, latitude, longitude)
-      if (jump > MAX_JUMP_KM) return
-    }
-
     const newPoint: GpsTrailPoint = {
       lat:       latitude,
       lng:       longitude,
       accuracy,
       timestamp: pos.timestamp,
       speedMs,
+      gap,
     }
 
     const newTrail = [...trail, newPoint]
@@ -420,22 +426,24 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
 
     // Update actual trail polyline
     if (actualPolyRef.current) {
-      actualPolyRef.current.setLatLngs(
-        newTrail.map(p => [p.lat, p.lng] as [number, number]),
-      )
+      const segments: Array<Array<[number, number]>> = []
+      for (const point of newTrail) {
+        if (!segments.length || point.gap) segments.push([])
+        segments[segments.length - 1].push([point.lat, point.lng])
+      }
+      actualPolyRef.current.setLatLngs(segments)
     }
 
     // Accumulate distance
-    if (prev) {
-      const delta = haversineKm(prev.lat, prev.lng, latitude, longitude)
-      distanceRef.current += delta
+    if (prev && !gap) {
+      distanceRef.current += deltaKm
       setDistanceKm(Math.round(distanceRef.current * 1000) / 1000)
     }
 
     // Current speed
     if (speedMs != null && speedMs >= 0) {
       setSpeedKmh(Math.round(speedMs * 3.6 * 10) / 10)
-    } else if (prev && newPoint.timestamp > prev.timestamp) {
+    } else if (prev && !gap && newPoint.timestamp > prev.timestamp) {
       const dtSec  = (newPoint.timestamp - prev.timestamp) / 1000
       const distKm = haversineKm(prev.lat, prev.lng, latitude, longitude)
       const kmh    = dtSec > 0 ? (distKm / dtSec) * 3600 : 0
@@ -465,44 +473,12 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
     }
   }, [])
 
-  const handleGpsError = useCallback((err: GeolocationPositionError) => {
-    if (err.code === err.PERMISSION_DENIED) {
-      setGpsStatus('denied')
-      setPermError('Location permission was denied. Please allow location access in your browser settings and try again.')
-    } else if (err.code === err.POSITION_UNAVAILABLE) {
-      setGpsStatus('error')
-    } else {
-      setGpsStatus('weak')
-    }
-  }, [])
-
-  // ── GPS watch lifecycle ───────────────────────────────────────────────────
-  const startGpsWatch = useCallback(() => {
-    if (!navigator.geolocation) {
-      setGpsStatus('unsupported')
-      setPermError('Your browser does not support GPS/location services.')
-      return
-    }
-    setGpsStatus('searching')
-    watchIdRef.current = navigator.geolocation.watchPosition(
-      handlePosition,
-      handleGpsError,
-      { enableHighAccuracy: true, maximumAge: 5_000, timeout: 15_000 },
-    )
-  }, [handlePosition, handleGpsError])
-
   const stopGpsWatch = useCallback(() => {
+    watchEpochRef.current++
     if (watchIdRef.current !== null) {
       navigator.geolocation.clearWatch(watchIdRef.current)
       watchIdRef.current = null
     }
-  }, [])
-
-  // ── Timer lifecycle ───────────────────────────────────────────────────────
-  const startTimer = useCallback(() => {
-    timerRef.current = setInterval(() => {
-      setElapsedSeconds(s => s + 1)
-    }, 1_000)
   }, [])
 
   const stopTimer = useCallback(() => {
@@ -511,6 +487,46 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
       timerRef.current = null
     }
   }, [])
+
+  const startGpsWatch = useCallback(() => {
+    const fail = (message: string, status: GpsStatus) => {
+      stopGpsWatch()
+      stopTimer()
+      runStateRef.current = trailRef.current.length ? 'paused' : 'idle'
+      setRunState(runStateRef.current)
+      setGpsStatus(status)
+      setPermError(message)
+    }
+    const policy = (document as Document & {
+      permissionsPolicy?: { allowsFeature(feature: string): boolean }
+      featurePolicy?: { allowsFeature(feature: string): boolean }
+    })
+    if (!window.isSecureContext || !navigator.geolocation ||
+        (policy.permissionsPolicy ?? policy.featurePolicy)?.allowsFeature('geolocation') === false) {
+      fail('GPS is unavailable in this view. Open Nexus directly in your browser and allow precise location.', 'unsupported')
+      return
+    }
+    if (watchIdRef.current !== null) return
+    const epoch = ++watchEpochRef.current
+    setGpsStatus('searching')
+    try {
+      watchIdRef.current = navigator.geolocation.watchPosition(
+        position => { if (epoch === watchEpochRef.current) handlePosition(position) },
+        error => {
+          if (epoch !== watchEpochRef.current) return
+          if (error.code === 1) {
+            fail('Location denied. Allow precise location for Nexus, then try again.', 'denied')
+            return
+          }
+          setGpsStatus(error.code === 2 ? 'error' : 'weak')
+          setPermError('Waiting for a usable GPS fix. Check location services or move outdoors.')
+        },
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 15_000 },
+      )
+    } catch {
+      fail('Could not start GPS. Check location permissions and try again.', 'error')
+    }
+  }, [handlePosition, stopGpsWatch, stopTimer])
 
   // ── Cleanup on unmount ────────────────────────────────────────────────────
   useEffect(() => {
@@ -538,9 +554,10 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
     setPermError(null)
     if (actualPolyRef.current) actualPolyRef.current.setLatLngs([])
 
-    setRunState('tracking')
+    breakTrailRef.current = false
+    runStateRef.current = 'locating'
+    setRunState('locating')
     startGpsWatch()
-    startTimer()
 
     // Re-zoom to show planned route
     isFollowingRef.current = true
@@ -551,23 +568,44 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
         mapRef.current.fitBounds(bounds, { padding: [40, 40], animate: true })
       }
     }
-  }, [startGpsWatch, startTimer])
+  }, [startGpsWatch])
 
   const handlePause = useCallback(() => {
+    runStateRef.current = 'paused'
     setRunState('paused')
+    stopGpsWatch()
     stopTimer()
-    // Keep GPS watch alive so position marker stays live, but handlePosition
-    // checks runStateRef so no trail points are added while paused.
-  }, [stopTimer])
+  }, [stopGpsWatch, stopTimer])
 
   const handleResume = useCallback(() => {
-    setRunState('tracking')
-    startTimer()
-  }, [startTimer])
+    breakTrailRef.current = true
+    runStateRef.current = 'locating'
+    setRunState('locating')
+    setPermError(null)
+    startGpsWatch()
+  }, [startGpsWatch])
+
+  useEffect(() => {
+    const onHidden = () => {
+      if (document.hidden && (runStateRef.current === 'locating' || runStateRef.current === 'tracking')) {
+        handlePause()
+        setPermError('Paused when Nexus left the foreground. Tap Resume to continue.')
+      }
+    }
+    document.addEventListener('visibilitychange', onHidden)
+    return () => document.removeEventListener('visibilitychange', onHidden)
+  }, [handlePause])
 
   const handleFinish = useCallback(() => {
     stopTimer()
     stopGpsWatch()
+    if (!trailRef.current.length) {
+      runStateRef.current = 'idle'
+      setRunState('idle')
+      setPermError('No GPS points were recorded.')
+      return
+    }
+    runStateRef.current = 'finished'
     setSummary({
       distanceKm:      distanceRef.current,
       elapsedSeconds,
@@ -617,7 +655,8 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
   const plannedDistKm = plan.totalDistanceKm ?? 0
   const isTracking    = runState === 'tracking'
   const isPaused      = runState === 'paused'
-  const isActive      = isTracking || isPaused
+  const isLocating    = runState === 'locating'
+  const isActive      = isTracking || isPaused || isLocating
 
   // ── Map wrapper height ────────────────────────────────────────────────────
   // The Leaflet canvas div is ALWAYS 'absolute inset-0' — changing its CSS class
@@ -797,6 +836,7 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
       {isActive && (
         <div className="flex-shrink-0 bg-background/95 backdrop-blur-sm border-t border-border/20 px-4 pt-3 pb-safe pb-4">
 
+          {(isLocating || permError) && <p className="mb-2 text-xs" role="status">{permError || 'Waiting for GPS before recording starts.'}</p>}
           {/* Stats grid */}
           <div className="grid grid-cols-5 gap-1 mb-3">
             <HudStat
@@ -840,7 +880,7 @@ export function RunTracker({ plan, onBack }: RunTrackerProps) {
 
           {/* Control buttons */}
           <div className="flex gap-2">
-            {isTracking && (
+            {(isTracking || isLocating) && (
               <Button
                 onClick={handlePause}
                 variant="outline"
