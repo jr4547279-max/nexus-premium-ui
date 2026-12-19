@@ -35,7 +35,7 @@ async function lookup(query, photon, postcodes) {
 }
 
 test('an empty Photon result tries UK town search without GPS data', async () => {
-  const { status, data, calls } = await lookup('Eastbourne', () => response({ features: [] }), () => response({ result: [town] }))
+  const { status, data, calls } = await lookup('Testborough', () => response({ features: [] }), () => response({ result: [town] }))
   assert.equal(status, 200)
   assert.equal(data.provider, 'Postcodes.io')
   assert.equal(data.suggestions[0].mainText, 'Eastbourne')
@@ -44,14 +44,14 @@ test('an empty Photon result tries UK town search without GPS data', async () =>
 })
 
 test('an empty result stays empty when optional UK search fails', async () => {
-  const { status, data, calls } = await lookup('Polegate', () => response({ features: [] }), () => response({}, 403))
+  const { status, data, calls } = await lookup('Testborough Two', () => response({ features: [] }), () => response({}, 403))
   assert.equal(status, 200)
   assert.deepEqual(data.suggestions, [])
   assert.equal(calls.length, 2)
 })
 
 test('an upstream access denial or quota does not trigger another request', async () => {
-  for (const [code, name] of [[403, 'Willingdon'], [429, 'Wannock']]) {
+  for (const [code, name] of [[403, 'Testham'], [429, 'Sampleham']]) {
     const { status, data, calls } = await lookup(name, () => response({}, code), () => response({ result: [town] }))
     assert.equal(status, 502)
     assert.equal(data.canUseClientFallback, false)
@@ -62,5 +62,15 @@ test('an upstream access denial or quota does not trigger another request', asyn
 
 test('street-number queries do not go to the UK town provider', async () => {
   const { calls } = await lookup('12 Seaside', () => response({ features: [] }), () => response({ result: [town] }))
+  assert.equal(calls.length, 1)
+})
+
+
+test('known towns can still be looked up when the upstream refuses service', async () => {
+  const { status, data, calls } = await lookup('  EASTBOURNE, UK ', () => response({}, 403), () => response({ result: [] }))
+  assert.equal(status, 200)
+  assert.equal(data.provider, 'GeoNames')
+  assert.equal(data.suggestions[0].mainText, 'Eastbourne')
+  assert.match(data.suggestions[0].secondaryText, /town centre/)
   assert.equal(calls.length, 1)
 })

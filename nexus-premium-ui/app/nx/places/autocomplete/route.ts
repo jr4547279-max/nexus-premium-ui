@@ -23,6 +23,7 @@
  */
 
 import { NextResponse } from 'next/server'
+import { findLocalUkTowns, UK_TOWN_ATTRIBUTION } from '@/lib/local-uk-place-search'
 import { GB_PLACE_ATTRIBUTION, isGbPlaceName, mayRetryGbPlaceInBrowser, requestGbPlaceSuggestions } from '@/lib/gb-place-search'
 import { mayRetryPhotonInBrowser, requestPhotonSuggestions, type PhotonSuggestion } from '@/lib/photon-search'
 
@@ -59,6 +60,14 @@ async function gbPlaceResponse(q: string) {
     { suggestions, attribution: GB_PLACE_ATTRIBUTION, provider: 'Postcodes.io' },
     { headers: { 'Cache-Control': 'private, max-age=300' } },
   )
+}
+
+function offlineUkTownResponse(q: string) {
+  const suggestions = findLocalUkTowns(q)
+  return suggestions.length ? NextResponse.json(
+    { suggestions, attribution: UK_TOWN_ATTRIBUTION, provider: 'GeoNames' },
+    { headers: { 'Cache-Control': 'private, max-age=300' } },
+  ) : null
 }
 
 // Google Places (New) API hard maximum for circle bias radius.
@@ -189,6 +198,10 @@ export async function GET(req: Request) {
     const bias = Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180 ? { lat, lng } : undefined
     try {
       const suggestions = await photonSuggestions(q, bias)
+      if (!suggestions.length) {
+        const local = offlineUkTownResponse(q)
+        if (local) return local
+      }
       if (!suggestions.length && isGbPlaceName(q)) {
         try {
           const fallback = await gbPlaceResponse(q)
@@ -200,6 +213,8 @@ export async function GET(req: Request) {
       return NextResponse.json({ suggestions, attribution: '© OpenStreetMap contributors', provider: 'Photon' }, { headers: { 'Cache-Control': 'private, max-age=300' } })
     } catch (error) {
       console.warn('[autocomplete] Photon request failed', error instanceof Error ? error.message : 'Unknown error')
+      const local = offlineUkTownResponse(q)
+      if (local) return local
       let canUseGbClientFallback = false
       if (isGbPlaceName(q) && mayRetryPhotonInBrowser(error)) {
         try {
